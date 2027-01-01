@@ -120,6 +120,13 @@ const BUNDLED_MIDI_SONGS = [
     subtitle: 'Ocarina of Time · BitMidi (3트랙 178음)',
   },
   {
+    id: 'local-zelda-song-of-time',
+    url: './midi/zelda-song-of-time.mid',
+    fileName: 'zelda-song-of-time.mid',
+    title: '젤다의 전설 — 시간의 노래 (Easy 단선율)',
+    subtitle: 'Ocarina of Time · BitMidi / Ichigo’s (오카리나 17음, 62 BPM)',
+  },
+  {
     id: 'local-zelda-gerudo-valley',
     url: './midi/zelda-gerudo-valley.mid',
     fileName: 'zelda-gerudo-valley.mid',

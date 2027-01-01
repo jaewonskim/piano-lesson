@@ -44,6 +44,7 @@
 - `public/midi/zelda-song-of-storms-full.mid` (`7,627 bytes`, 2트랙 844음) — 폭풍의 노래 풀 버전 (BitMidi `#101406`)
 - `public/midi/zelda-sarias-song.mid` (`12,353 bytes`, 2트랙 1,404음) — 사리아의 노래 (BitMidi `#112981`)
 - `public/midi/zelda-lullaby.mid` (`1,773 bytes`, 3트랙 178음) — 젤다의 자장가 (BitMidi `#112988`)
+- `public/midi/zelda-song-of-time.mid` (`364 bytes`, 17음, 62 BPM) — 시간의 노래 Easy 단선율 (BitMidi `#112984` / Ichigo's `#1405`)
 - `public/midi/zelda-gerudo-valley.mid` (`49,359 bytes`, 9트랙 5,616음) — 게루도 계곡 (BitMidi `#112968`)
 
 > **참고**: 저장소가 Public인 경우 저작권이 있는 곡의 MIDI 파일이 외부에 공개되므로, 개인 연습용으로만 사용할 때는 저장소를 Private으로 전환하거나 `public/midi/` 대신 로컬에서 드래그 앤 드롭으로 열어 사용하는 것을 권장합니다.
@@ -100,7 +101,8 @@ node scripts/gen_easy_midi.mjs
 | `3d7e80d` | 스캔 악보 2장(리코더쌤 편곡) 변환 → `Kikujiro - Summer (Easy).mid` 추가 및 `WORKLOG.md` 갱신 |
 | `9cc8399` | `scripts/gen_easy_midi.mjs` 저장소 편입(재생성 가능화) 및 변경 이력/인계 가이드 보강 |
 | `8623be4` | 젤다의 전설 Ocarina of Time MIDI 5곡 추가 (폭풍의 노래 Easy/풀, 사리아의 노래, 젤다의 자장가, 게루도 계곡) |
-| _(이번 커밋)_ | 하울의 움직이는 성 인생의 회전목마 Easy 단선율 / 피아노 2종 추가 |
+| `a6265c2` | 하울의 움직이는 성 인생의 회전목마 Easy 단선율 / 피아노 2종 추가 |
+| _(이번 커밋)_ | 젤다의 전설 시간의 노래 Easy 단선율 추가 |
 
 ---
 
