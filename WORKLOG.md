@@ -57,6 +57,8 @@
 
 ## 5. 실행 / 빌드 / 배포 명령어
 
+### 실행 / 빌드 / Easy MIDI 재생성
+
 ```powershell
 # 의존성 설치
 npm install
@@ -66,6 +68,9 @@ npm run dev
 
 # 타입 체크 & 프로덕션 빌드 (dist/)
 npm run build
+
+# 스캔 기반 Easy MIDI 재생성 (마디 수정 후 실행)
+node scripts/gen_easy_midi.mjs
 ```
 
 ### Git 원격 구성
@@ -79,9 +84,21 @@ npm run build
 
 ---
 
-## 6. 이어서 작업할 아이디어 (TODO)
+## 6. 변경 이력
 
-- [ ] 앱 초기 실행 시 기본 선택 곡을 `키쿠지로의 여름 — Summer (풀 버전)`으로 자동 지정할지 결정
+| 커밋 | 내용 |
+| --- | --- |
+| `6f46e2a` | `myroot/piano-lesson` 기반 로컬 포팅, `Kikujiro - Summer` 일반/풀 버전 MIDI 번들 추가 (`src/App.tsx`, `public/midi/`) |
+| `eea6028` | `WORKLOG.md` 초기 작성 및 GitHub Pages 활성화/배포 (`build_type: workflow`, run `53110380432` 성공) |
+| `3d7e80d` | 스캔 악보 2장(리코더쌤 편곡) 변환 → `Kikujiro - Summer (Easy).mid` 추가 및 `WORKLOG.md` 갱신 |
+| _(이번 커밋)_ | `scripts/gen_easy_midi.mjs` 저장소 편입(재생성 가능화) 및 변경 이력/인계 가이드 보강 |
+
+---
+
+## 7. 이어서 작업할 아이디어 (TODO)
+
+- [ ] `kikujiro-summer-easy.mid` 직접 연주 점검 (특히 `11·19·38·46`마디 잇단음표, `22~23`마디, `50`마디 리듬/음높이) → 수정 필요 시 `scripts/gen_easy_midi.mjs` 편집 후 `node scripts/gen_easy_midi.mjs` 실행
+- [ ] 앱 초기 실행 시 기본 선택 곡을 `키쿠지로의 여름 — Summer (Easy)` 또는 `풀 버전`으로 자동 지정할지 결정
 - [ ] 재생 속도(템포 배율) 조절 및 구간 반복(A-B 루프) 기능 추가 검토
 - [ ] `The Rain` 등 키쿠지로의 여름 다른 수록곡 추가 (필요 시)
 - [ ] 원본 저장소(`upstream`) 업데이트 동기화 시 `git fetch upstream` 후 병합 검토
