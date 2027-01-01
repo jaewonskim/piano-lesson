@@ -23,6 +23,10 @@
 | **BitMidi** | https://bitmidi.com | 가볍고 단순한 옛날 스타일 MIDI 아카이브 (게임 BGM, 90~00년대 곡 다수) |
 | **VGMusic** | https://www.vgmusic.com | 게임 OST 전문 (콘솔/아케이드 MIDI 다수) |
 | **Ichigo's Sheet Music** | https://ichigos.com | 애니/게임/영화 음악 PDF 악보 + MIDI 제공 |
+| **The Mutopia Project** | https://www.mutopiaproject.org | 퍼블릭 도메인 기반, 저작권 만료 악보(PDF)와 MIDI(`.mid`)를 무료로 함께 다운로드 |
+| **kunstderfuge.com** | https://www.kunstderfuge.com | 바흐·모차르트·베토벤·쇼팽 등 약 19,300개의 클래식 MIDI 보유 (무료 하루 5곡, 무제한·ZIP 일괄 다운로드는 구독) |
+| **Classical Piano Midi Page** | http://www.piano-midi.de | 바흐·베토벤·브람스·쇼팽·드뷔시·리스트·모차르트 등 주요 피아노 작품 MIDI 및 MP3 시퀀스 제공 |
+| **IMSLP** | https://imslp.org | 퍼블릭 도메인 클래식 악보(PDF)가 가장 방대한 사이트, 곡에 따라 기여자가 올린 MIDI 파일도 다운로드 가능 |
 
 ---
 
@@ -49,7 +53,17 @@
 - `public/midi/zelda-sarias-song.mid` (`12,353 bytes`, 2트랙 1,404음) — 사리아의 노래 (BitMidi `#112981`)
 - `public/midi/zelda-lullaby.mid` (`1,773 bytes`, 3트랙 178음) — 젤다의 자장가 (BitMidi `#112988`)
 - `public/midi/zelda-song-of-time.mid` (`364 bytes`, 17음, 62 BPM) — 시간의 노래 Easy 단선율 (BitMidi `#112984` / Ichigo's `#1405`)
+- `public/midi/zelda-minuet-of-forest.mid` (`847 bytes`, 1트랙 74음, 100 BPM) — 숲의 미뉴에트 Easy 단선율 (BitMidi `#112977`)
+- `public/midi/zelda-nocturne-of-shadow.mid` (`1,077 bytes`, 1트랙 54음, 88 BPM) — 어둠의 녹턴 Easy 단선율 (BitMidi `#112979`)
 - `public/midi/zelda-gerudo-valley.mid` (`49,359 bytes`, 9트랙 5,616음) — 게루도 계곡 (BitMidi `#112968`)
+- `public/midi/mario-main-easy.mid` (`901 bytes`, 2트랙 110음, 112 BPM) — 슈퍼 마리오 브라더스 메인 테마 Easy 단음 반주 (BitMidi `#98192`)
+- `public/midi/mario-main-lh-easy.mid` (`1,182 bytes`, 2트랙 154음, 112 BPM) — 슈퍼 마리오 브라더스 메인 테마 Easy 왼손 코드 (BitMidi `#98191`)
+- `public/midi/mario-underground.mid` (`827 bytes`, 2트랙 90음, 110 BPM) — 슈퍼 마리오 브라더스 지하 테마 Easy (BitMidi `#98096`)
+- `public/midi/mario-starman.mid` (`505 bytes`, 2트랙 50음, 140 BPM) — 슈퍼 마리오 브라더스 스타맨 Easy (BitMidi `#98095`)
+- `public/midi/mario-overworld.mid` (`2,942 bytes`, 1트랙 208음, 150 BPM) — 슈퍼 마리오 브라더스 지상 테마 (BitMidi `#98189`)
+- `public/midi/mario-underwater.mid` (`3,931 bytes`, 2트랙 390음, 220 BPM) — 슈퍼 마리오 브라더스 수중 테마 (BitMidi `#98160`)
+- `public/midi/mario64-title-easy.mid` (`2,792 bytes`, 2트랙 288음, 175 BPM) — 슈퍼 마리오 64 타이틀 Easy 피아노 (BitMidi `#98146`)
+- `public/midi/mario64-dire-dire-docks.mid` (`9,364 bytes`, 1트랙 788음, 136 BPM) — 슈퍼 마리오 64 Dire, Dire Docks (BitMidi `#98128`)
 
 > **참고**: 저장소가 Public인 경우 저작권이 있는 곡의 MIDI 파일이 외부에 공개되므로, 개인 연습용으로만 사용할 때는 저장소를 Private으로 전환하거나 `public/midi/` 대신 로컬에서 드래그 앤 드롭으로 열어 사용하는 것을 권장합니다.
 
@@ -58,10 +72,11 @@
 ## 4. 코드 변경 사항
 
 ### `src/App.tsx`
-- `BUNDLED_MIDI_SONGS` 상수 추가 (총 **15곡** 자동 등록):
-  - **키쿠지로의 여름 (3곡):** Summer (Easy, 스캔 변환), Summer (풀 버전), Summer
-  - **지브리 OST (6곡):** 하울의 움직이는 성(Easy/Piano), 이웃집 토토로(Easy C장조), 센과 치히로의 행방불명(언제나 몇 번이라도 Easy / 생명의 이름 Easy), 마녀 배달부 키키(바다가 보이는 마을 Easy)
-  - **젤다의 전설 OoT (6곡):** 폭풍의 노래(Easy/풀), 사리아의 노래, 젤다의 자장가, 시간의 노래(Easy), 게루도 계곡
+- `BUNDLED_MIDI_SONGS` 상수 추가 (총 **25곡** 자동 등록, `<optgroup>` 그룹화 및 `[입문]/[초급]/[중급]/[고급]` 난이도 정렬):
+  - **키쿠지로의 여름 (3곡):** Summer (Easy), Summer, Summer (풀 버전)
+  - **지브리 OST (6곡):** 하울의 움직이는 성(Easy/Piano), 센과 치히로의 행방불명(생명의 이름 Easy / 언제나 몇 번이라도 Easy), 마녀 배달부 키키(바다가 보이는 마을 Easy), 이웃집 토토로(Easy C장조)
+  - **젤다의 전설 OoT (8곡):** 시간의 노래(Easy), 어둠의 녹턴, 숲의 미뉴에트, 폭풍의 노래(Easy/풀), 젤다의 자장가, 사리아의 노래, 게루도 계곡
+  - **슈퍼 마리오 (8곡):** 스타맨, 지하 테마, 메인 테마(Easy 단음/왼손 코드), 지상 테마, 마리오 64 타이틀(Easy), 수중 테마, 마리오 64 Dire, Dire Docks
 - 마운트 시 `useEffect`에서 `fetch` + `parseMidiArrayBuffer`로 위 MIDI 파일들을 파싱해 곡 목록(`library`) 맨 앞에 자동 등록 (중복 등록 방지)
 - `vite.config.ts`에 `base: './'`가 설정되어 있어 로컬 개발 서버와 GitHub Pages 하위 경로(`/piano-lesson/`) 모두 정상 동작
 
@@ -108,13 +123,14 @@ node scripts/gen_easy_midi.mjs
 | `a6265c2` | 하울의 움직이는 성 인생의 회전목마 Easy 단선율 / 피아노 2종 추가 |
 | `28f270e` | 젤다의 전설 시간의 노래 Easy 단선율 추가 |
 | `6b969e7` | 지브리 Easy 4곡 추가 (이웃집 토토로, 센과 치히로의 행방불명 2곡, 마녀 배달부 키키) |
-| _(이번 커밋)_ | `WORKLOG.md` 내장 곡 15곡 요약 및 변경 이력 최종 동기화 |
+| `f1c5203` | `WORKLOG.md` 내장 곡 15곡 요약 및 변경 이력 최종 동기화 |
+| _(로컬 변경)_ | 슈퍼 마리오 8곡 + 젤다 워프곡 2곡(숲의 미뉴에트, 어둠의 녹턴) 추가, 난이도 태그(`[입문]~[고급]`) 및 `<optgroup>` 그룹 선택 UI 적용 |
 
 ---
 
 ## 7. 이어서 작업할 아이디어 (TODO)
 
-- [ ] 곡 선택 드롭다운을 `<optgroup>`으로 그룹화 (`키쿠지로 / 지브리 / 젤다 / 기본 샘플`)
+- [x] 곡 선택 드롭다운을 `<optgroup>`으로 그룹화 (`키쿠지로 / 지브리 / 젤다 / 슈퍼 마리오 / 기본 샘플 / 업로드한 곡`)
 - [ ] `kikujiro-summer-easy.mid` 직접 연주 점검 (특히 `11·19·38·46`마디 잇단음표, `22~23`마디, `50`마디 리듬/음높이) → 수정 필요 시 `scripts/gen_easy_midi.mjs` 편집 후 `node scripts/gen_easy_midi.mjs` 실행
 - [ ] 앱 초기 실행 시 기본 선택 곡을 `키쿠지로의 여름 — Summer (Easy)` 또는 원하는 곡으로 자동 지정
 - [ ] 재생 속도(템포 배율) 조절 및 구간 반복(A-B 루프) 기능 추가 검토

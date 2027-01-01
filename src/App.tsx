@@ -55,113 +55,225 @@ const PRACTICE_MODES: { value: PracticeMode; label: string }[] = [
   { value: 'left', label: '왼손' },
 ];
 
+const SONG_GROUP_ORDER = [
+  '키쿠지로의 여름',
+  '지브리 OST',
+  '젤다의 전설 OoT',
+  '슈퍼 마리오',
+  '기본 샘플',
+  '업로드한 곡',
+] as const;
+
 const BUNDLED_MIDI_SONGS = [
+  // 키쿠지로의 여름 (3곡)
   {
     id: 'local-kikujiro-summer-easy',
+    group: '키쿠지로의 여름',
     url: './midi/kikujiro-summer-easy.mid',
     fileName: 'kikujiro-summer-easy.mid',
-    title: '키쿠지로의 여름 — Summer (Easy)',
+    title: '[초급] Summer (Easy)',
     subtitle: 'Joe Hisaishi · 단선율 Easy (스캔 악보 변환, 96 BPM)',
   },
   {
-    id: 'local-kikujiro-summer-full',
-    url: './midi/kikujiro-summer-full.mid',
-    fileName: 'kikujiro-summer-full.mid',
-    title: '키쿠지로의 여름 — Summer (풀 버전)',
-    subtitle: 'Joe Hisaishi · Ichigo’s Sheet Music (illinattta)',
-  },
-  {
     id: 'local-kikujiro-summer',
+    group: '키쿠지로의 여름',
     url: './midi/kikujiro-summer.mid',
     fileName: 'kikujiro-summer.mid',
-    title: '키쿠지로의 여름 — Summer',
-    subtitle: 'Joe Hisaishi · BitMidi / pierules321',
+    title: '[중급] Summer',
+    subtitle: 'Joe Hisaishi · BitMidi / pierules321 (1트랙 1,135음)',
   },
   {
+    id: 'local-kikujiro-summer-full',
+    group: '키쿠지로의 여름',
+    url: './midi/kikujiro-summer-full.mid',
+    fileName: 'kikujiro-summer-full.mid',
+    title: '[고급] Summer (풀 버전)',
+    subtitle: 'Joe Hisaishi · Ichigo’s Sheet Music (2트랙 1,912음)',
+  },
+  // 지브리 OST (6곡)
+  {
     id: 'local-howls-merry-go-round-easy',
+    group: '지브리 OST',
     url: './midi/howls-merry-go-round-easy.mid',
     fileName: 'howls-merry-go-round-easy.mid',
-    title: '하울의 움직이는 성 — 인생의 회전목마 (Easy 단선율)',
+    title: '[초급] 하울의 움직이는 성 — 인생의 회전목마 (Easy)',
     subtitle: 'Joe Hisaishi · Ichigo’s Sheet Music (1트랙 278음, 98 BPM)',
   },
   {
-    id: 'local-howls-merry-go-round-piano',
-    url: './midi/howls-merry-go-round-piano.mid',
-    fileName: 'howls-merry-go-round-piano.mid',
-    title: '하울의 움직이는 성 — 인생의 회전목마 (Piano)',
-    subtitle: 'Joe Hisaishi · Piano Stories (2트랙 2,488음)',
-  },
-  {
-    id: 'local-totoro-main-easy',
-    url: './midi/totoro-main-easy.mid',
-    fileName: 'totoro-main-easy.mid',
-    title: '이웃집 토토로 — 메인 테마 (Easy, C장조)',
-    subtitle: 'Joe Hisaishi · Ichigo’s Sheet Music (3트랙 1,409음, 120 BPM)',
-  },
-  {
-    id: 'local-spirited-away-itsumo-easy',
-    url: './midi/spirited-away-itsumo-easy.mid',
-    fileName: 'spirited-away-itsumo-easy.mid',
-    title: '센과 치히로의 행방불명 — 언제나 몇 번이라도 (Easy 단선율)',
-    subtitle: 'Joe Hisaishi · Ichigo’s Sheet Music (1트랙 511음, 120 BPM)',
-  },
-  {
     id: 'local-spirited-away-inochi-easy',
+    group: '지브리 OST',
     url: './midi/spirited-away-inochi-easy.mid',
     fileName: 'spirited-away-inochi-easy.mid',
-    title: '센과 치히로의 행방불명 — 생명의 이름 (Easy 단선율)',
+    title: '[초급] 센과 치히로 — 생명의 이름 (Easy)',
     subtitle: 'Joe Hisaishi · Ichigo’s Sheet Music (1트랙 379음, 90 BPM)',
   },
   {
+    id: 'local-spirited-away-itsumo-easy',
+    group: '지브리 OST',
+    url: './midi/spirited-away-itsumo-easy.mid',
+    fileName: 'spirited-away-itsumo-easy.mid',
+    title: '[초급] 센과 치히로 — 언제나 몇 번이라도 (Easy)',
+    subtitle: 'Joe Hisaishi · Ichigo’s Sheet Music (1트랙 511음, 120 BPM)',
+  },
+  {
     id: 'local-kiki-ocean-view-easy',
+    group: '지브리 OST',
     url: './midi/kiki-ocean-view-easy.mid',
     fileName: 'kiki-ocean-view-easy.mid',
-    title: '마녀 배달부 키키 — 바다가 보이는 마을 (Easy 단선율)',
+    title: '[중급] 마녀 배달부 키키 — 바다가 보이는 마을 (Easy)',
     subtitle: 'Joe Hisaishi · Ichigo’s Sheet Music (1트랙 689음, 98 BPM)',
   },
   {
-    id: 'local-zelda-song-of-storms-easy',
-    url: './midi/zelda-song-of-storms.mid',
-    fileName: 'zelda-song-of-storms.mid',
-    title: '젤다의 전설 — 폭풍의 노래 (Easy 단선율)',
-    subtitle: 'Ocarina of Time · BitMidi (1트랙 125음)',
+    id: 'local-totoro-main-easy',
+    group: '지브리 OST',
+    url: './midi/totoro-main-easy.mid',
+    fileName: 'totoro-main-easy.mid',
+    title: '[중급] 이웃집 토토로 — 메인 테마 (Easy, C장조)',
+    subtitle: 'Joe Hisaishi · Ichigo’s Sheet Music (2트랙 1,409음, 120 BPM)',
   },
   {
-    id: 'local-zelda-song-of-storms-full',
-    url: './midi/zelda-song-of-storms-full.mid',
-    fileName: 'zelda-song-of-storms-full.mid',
-    title: '젤다의 전설 — 폭풍의 노래 (Song of Storms)',
-    subtitle: 'Ocarina of Time · BitMidi (2트랙 844음)',
+    id: 'local-howls-merry-go-round-piano',
+    group: '지브리 OST',
+    url: './midi/howls-merry-go-round-piano.mid',
+    fileName: 'howls-merry-go-round-piano.mid',
+    title: '[고급] 하울의 움직이는 성 — 인생의 회전목마 (Piano)',
+    subtitle: 'Joe Hisaishi · Piano Stories (2트랙 2,488음)',
   },
-  {
-    id: 'local-zelda-sarias-song',
-    url: './midi/zelda-sarias-song.mid',
-    fileName: 'zelda-sarias-song.mid',
-    title: '젤다의 전설 — 사리아의 노래 (Saria’s Song)',
-    subtitle: 'Ocarina of Time · BitMidi (2트랙 1,404음)',
-  },
-  {
-    id: 'local-zelda-lullaby',
-    url: './midi/zelda-lullaby.mid',
-    fileName: 'zelda-lullaby.mid',
-    title: '젤다의 전설 — 젤다의 자장가 (Zelda’s Lullaby)',
-    subtitle: 'Ocarina of Time · BitMidi (3트랙 178음)',
-  },
+  // 젤다의 전설 OoT (8곡)
   {
     id: 'local-zelda-song-of-time',
+    group: '젤다의 전설 OoT',
     url: './midi/zelda-song-of-time.mid',
     fileName: 'zelda-song-of-time.mid',
-    title: '젤다의 전설 — 시간의 노래 (Easy 단선율)',
+    title: '[입문] 시간의 노래 (Easy)',
     subtitle: 'Ocarina of Time · BitMidi / Ichigo’s (오카리나 17음, 62 BPM)',
   },
   {
+    id: 'local-zelda-nocturne-of-shadow',
+    group: '젤다의 전설 OoT',
+    url: './midi/zelda-nocturne-of-shadow.mid',
+    fileName: 'zelda-nocturne-of-shadow.mid',
+    title: '[입문] 어둠의 녹턴 (Nocturne of Shadow)',
+    subtitle: 'Ocarina of Time · BitMidi (1트랙 54음, 88 BPM)',
+  },
+  {
+    id: 'local-zelda-minuet-of-forest',
+    group: '젤다의 전설 OoT',
+    url: './midi/zelda-minuet-of-forest.mid',
+    fileName: 'zelda-minuet-of-forest.mid',
+    title: '[입문] 숲의 미뉴에트 (Minuet of Forest)',
+    subtitle: 'Ocarina of Time · BitMidi (1트랙 74음, 100 BPM)',
+  },
+  {
+    id: 'local-zelda-song-of-storms-easy',
+    group: '젤다의 전설 OoT',
+    url: './midi/zelda-song-of-storms.mid',
+    fileName: 'zelda-song-of-storms.mid',
+    title: '[초급] 폭풍의 노래 (Easy)',
+    subtitle: 'Ocarina of Time · BitMidi (1트랙 125음, 180 BPM)',
+  },
+  {
+    id: 'local-zelda-lullaby',
+    group: '젤다의 전설 OoT',
+    url: './midi/zelda-lullaby.mid',
+    fileName: 'zelda-lullaby.mid',
+    title: '[초급] 젤다의 자장가 (Zelda’s Lullaby)',
+    subtitle: 'Ocarina of Time · BitMidi (2트랙 178음, 96 BPM)',
+  },
+  {
+    id: 'local-zelda-song-of-storms-full',
+    group: '젤다의 전설 OoT',
+    url: './midi/zelda-song-of-storms-full.mid',
+    fileName: 'zelda-song-of-storms-full.mid',
+    title: '[중급] 폭풍의 노래 (풀 버전)',
+    subtitle: 'Ocarina of Time · BitMidi (1트랙 844음, 180 BPM)',
+  },
+  {
+    id: 'local-zelda-sarias-song',
+    group: '젤다의 전설 OoT',
+    url: './midi/zelda-sarias-song.mid',
+    fileName: 'zelda-sarias-song.mid',
+    title: '[고급] 사리아의 노래 (Saria’s Song)',
+    subtitle: 'Ocarina of Time · BitMidi (2트랙 1,404음, 280 BPM)',
+  },
+  {
     id: 'local-zelda-gerudo-valley',
+    group: '젤다의 전설 OoT',
     url: './midi/zelda-gerudo-valley.mid',
     fileName: 'zelda-gerudo-valley.mid',
-    title: '젤다의 전설 — 게루도 계곡 (Gerudo Valley)',
-    subtitle: 'Ocarina of Time · BitMidi (9트랙 5,616음)',
+    title: '[고급] 게루도 계곡 (Gerudo Valley)',
+    subtitle: 'Ocarina of Time · BitMidi (8트랙 5,616음)',
+  },
+  // 슈퍼 마리오 (8곡)
+  {
+    id: 'local-mario-starman',
+    group: '슈퍼 마리오',
+    url: './midi/mario-starman.mid',
+    fileName: 'mario-starman.mid',
+    title: '[입문] 스타맨 (Starman)',
+    subtitle: 'Super Mario Bros. · BitMidi (2트랙 50음, 140 BPM)',
+  },
+  {
+    id: 'local-mario-underground',
+    group: '슈퍼 마리오',
+    url: './midi/mario-underground.mid',
+    fileName: 'mario-underground.mid',
+    title: '[입문] 지하 테마 (Underground)',
+    subtitle: 'Super Mario Bros. · BitMidi (2트랙 90음, 110 BPM)',
+  },
+  {
+    id: 'local-mario-main-easy',
+    group: '슈퍼 마리오',
+    url: './midi/mario-main-easy.mid',
+    fileName: 'mario-main-easy.mid',
+    title: '[초급] 메인 테마 (Easy, 단음 반주)',
+    subtitle: 'Super Mario Bros. · 피아노 2트랙 110음 (112 BPM, 34초)',
+  },
+  {
+    id: 'local-mario-main-lh-easy',
+    group: '슈퍼 마리오',
+    url: './midi/mario-main-lh-easy.mid',
+    fileName: 'mario-main-lh-easy.mid',
+    title: '[초급] 메인 테마 (Easy, 왼손 코드)',
+    subtitle: 'Super Mario Bros. · 피아노 2트랙 154음 (112 BPM, 34초)',
+  },
+  {
+    id: 'local-mario-overworld',
+    group: '슈퍼 마리오',
+    url: './midi/mario-overworld.mid',
+    fileName: 'mario-overworld.mid',
+    title: '[초급] 지상 테마 (Overworld)',
+    subtitle: 'Super Mario Bros. · BitMidi (1트랙 208음, 150 BPM)',
+  },
+  {
+    id: 'local-mario64-title-easy',
+    group: '슈퍼 마리오',
+    url: './midi/mario64-title-easy.mid',
+    fileName: 'mario64-title-easy.mid',
+    title: '[중급] 마리오 64 — 타이틀 (Easy, Piano)',
+    subtitle: 'Super Mario 64 · 피아노 2트랙 288음 (175 BPM, 70초)',
+  },
+  {
+    id: 'local-mario-underwater',
+    group: '슈퍼 마리오',
+    url: './midi/mario-underwater.mid',
+    fileName: 'mario-underwater.mid',
+    title: '[중급] 수중 테마 (Underwater)',
+    subtitle: 'Super Mario Bros. · BitMidi (2트랙 390음, 220 BPM)',
+  },
+  {
+    id: 'local-mario64-dire-dire-docks',
+    group: '슈퍼 마리오',
+    url: './midi/mario64-dire-dire-docks.mid',
+    fileName: 'mario64-dire-dire-docks.mid',
+    title: '[고급] 마리오 64 — Dire, Dire Docks',
+    subtitle: 'Super Mario 64 · BitMidi (1트랙 788음, 136 BPM)',
   },
 ] as const;
+
+const BUNDLED_SONG_GROUP_MAP = new Map<string, string>(
+  BUNDLED_MIDI_SONGS.map((s) => [s.id, s.group]),
+);
 
 export function App() {
   const sampleSongs = useMemo(() => createSampleSongs(), []);
@@ -205,6 +317,22 @@ export function App() {
     () => library.find((s) => s.id === selectedSongId) ?? library[0],
     [library, selectedSongId],
   );
+
+  const groupedLibrary = useMemo(() => {
+    const buckets = new Map<string, ParsedMidiSong[]>();
+    for (const song of library) {
+      const group =
+        BUNDLED_SONG_GROUP_MAP.get(song.id) ??
+        (song.source === 'upload' ? '업로드한 곡' : '기본 샘플');
+      const list = buckets.get(group);
+      if (list) list.push(song);
+      else buckets.set(group, [song]);
+    }
+    return SONG_GROUP_ORDER.map((label) => ({
+      label,
+      songs: buckets.get(label) ?? [],
+    })).filter((g) => g.songs.length > 0);
+  }, [library]);
 
   const lesson = useMemo(
     () => buildLesson(activeSong, trackRoles, practiceMode),
@@ -663,10 +791,14 @@ export function App() {
               }}
               aria-label="연습 곡 선택"
             >
-              {library.map((song) => (
-                <option key={song.id} value={song.id}>
-                  {song.source === 'upload' ? `[업로드] ${song.title}` : song.title}
-                </option>
+              {groupedLibrary.map((group) => (
+                <optgroup key={group.label} label={group.label}>
+                  {group.songs.map((song) => (
+                    <option key={song.id} value={song.id}>
+                      {song.title}
+                    </option>
+                  ))}
+                </optgroup>
               ))}
             </select>
           </div>
