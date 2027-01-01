@@ -58,10 +58,10 @@
 ## 4. 코드 변경 사항
 
 ### `src/App.tsx`
-- `BUNDLED_MIDI_SONGS` 상수 추가:
-  - `키쿠지로의 여름 — Summer (Easy)` (`./midi/kikujiro-summer-easy.mid`, 단선율 스캔 악보 변환)
-  - `키쿠지로의 여름 — Summer (풀 버전)` (`./midi/kikujiro-summer-full.mid`)
-  - `키쿠지로의 여름 — Summer` (`./midi/kikujiro-summer.mid`)
+- `BUNDLED_MIDI_SONGS` 상수 추가 (총 **15곡** 자동 등록):
+  - **키쿠지로의 여름 (3곡):** Summer (Easy, 스캔 변환), Summer (풀 버전), Summer
+  - **지브리 OST (6곡):** 하울의 움직이는 성(Easy/Piano), 이웃집 토토로(Easy C장조), 센과 치히로의 행방불명(언제나 몇 번이라도 Easy / 생명의 이름 Easy), 마녀 배달부 키키(바다가 보이는 마을 Easy)
+  - **젤다의 전설 OoT (6곡):** 폭풍의 노래(Easy/풀), 사리아의 노래, 젤다의 자장가, 시간의 노래(Easy), 게루도 계곡
 - 마운트 시 `useEffect`에서 `fetch` + `parseMidiArrayBuffer`로 위 MIDI 파일들을 파싱해 곡 목록(`library`) 맨 앞에 자동 등록 (중복 등록 방지)
 - `vite.config.ts`에 `base: './'`가 설정되어 있어 로컬 개발 서버와 GitHub Pages 하위 경로(`/piano-lesson/`) 모두 정상 동작
 
@@ -107,15 +107,17 @@ node scripts/gen_easy_midi.mjs
 | `8623be4` | 젤다의 전설 Ocarina of Time MIDI 5곡 추가 (폭풍의 노래 Easy/풀, 사리아의 노래, 젤다의 자장가, 게루도 계곡) |
 | `a6265c2` | 하울의 움직이는 성 인생의 회전목마 Easy 단선율 / 피아노 2종 추가 |
 | `28f270e` | 젤다의 전설 시간의 노래 Easy 단선율 추가 |
-| _(이번 커밋)_ | 지브리 Easy 4곡 추가 (이웃집 토토로, 센과 치히로의 행방불명 2곡, 마녀 배달부 키키) |
+| `6b969e7` | 지브리 Easy 4곡 추가 (이웃집 토토로, 센과 치히로의 행방불명 2곡, 마녀 배달부 키키) |
+| _(이번 커밋)_ | `WORKLOG.md` 내장 곡 15곡 요약 및 변경 이력 최종 동기화 |
 
 ---
 
 ## 7. 이어서 작업할 아이디어 (TODO)
 
+- [ ] 곡 선택 드롭다운을 `<optgroup>`으로 그룹화 (`키쿠지로 / 지브리 / 젤다 / 기본 샘플`)
 - [ ] `kikujiro-summer-easy.mid` 직접 연주 점검 (특히 `11·19·38·46`마디 잇단음표, `22~23`마디, `50`마디 리듬/음높이) → 수정 필요 시 `scripts/gen_easy_midi.mjs` 편집 후 `node scripts/gen_easy_midi.mjs` 실행
-- [ ] 앱 초기 실행 시 기본 선택 곡을 `키쿠지로의 여름 — Summer (Easy)` 또는 `풀 버전`으로 자동 지정할지 결정
+- [ ] 앱 초기 실행 시 기본 선택 곡을 `키쿠지로의 여름 — Summer (Easy)` 또는 원하는 곡으로 자동 지정
 - [ ] 재생 속도(템포 배율) 조절 및 구간 반복(A-B 루프) 기능 추가 검토
-- [ ] `The Rain` 등 키쿠지로의 여름 다른 수록곡 추가 (필요 시)
+- [ ] `The Rain` 등 추가 곡 확장 (필요 시)
 - [ ] 원본 저장소(`upstream`) 업데이트 동기화 시 `git fetch upstream` 후 병합 검토
 - [ ] 저장소 공개 범위(Public/Private) 및 저작권 MIDI 포함 여부 최종 점검
