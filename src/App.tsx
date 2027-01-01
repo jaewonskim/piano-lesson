@@ -57,6 +57,13 @@ const PRACTICE_MODES: { value: PracticeMode; label: string }[] = [
 
 const BUNDLED_MIDI_SONGS = [
   {
+    id: 'local-kikujiro-summer-easy',
+    url: './midi/kikujiro-summer-easy.mid',
+    fileName: 'kikujiro-summer-easy.mid',
+    title: '키쿠지로의 여름 — Summer (Easy)',
+    subtitle: 'Joe Hisaishi · 단선율 Easy (스캔 악보 변환, 96 BPM)',
+  },
+  {
     id: 'local-kikujiro-summer-full',
     url: './midi/kikujiro-summer-full.mid',
     fileName: 'kikujiro-summer-full.mid',

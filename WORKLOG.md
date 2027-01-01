@@ -29,11 +29,13 @@
 ## 3. 확보한 MIDI / 악보 파일
 
 ### 워크스페이스 원본 (`E:\프로그램\MIDI연습\`)
+- `Kikujiro - Summer (Easy).mid` (`4,100 bytes`, G장조 4/4, 96 BPM, 479음, 127.5초) — 스캔 악보 2장(`스캔_20270101.png`, `스캔_20270101 (2).png`, 리코더쌤 편곡) 변환
 - `Kikujiro - Summer.mid` (`9,482 bytes`, `MThd`, Format 1, 2 Tracks, PPQN 256, SHA-256 앞자리 `2A4D58334C85`) — BitMidi (Ichigo's `pierules321` 버전과 동일 파일)
 - `Kikujiro - Summer (full version - illinattta).mid` (`13,828 bytes`, `MThd`, SHA-256 앞자리 `7368EC2F5413`) — Ichigo's Sheet Music
 - `Kikujiro - Summer (full version - illinattta).pdf` (`145,062 bytes`, `%PDF`, SHA-256 앞자리 `EB5AB3854A81`) — Ichigo's Sheet Music
 
 ### 앱 번들 (`public/midi/`)
+- `public/midi/kikujiro-summer-easy.mid`
 - `public/midi/kikujiro-summer-full.mid`
 - `public/midi/kikujiro-summer.mid`
 
@@ -45,6 +47,7 @@
 
 ### `src/App.tsx`
 - `BUNDLED_MIDI_SONGS` 상수 추가:
+  - `키쿠지로의 여름 — Summer (Easy)` (`./midi/kikujiro-summer-easy.mid`, 단선율 스캔 악보 변환)
   - `키쿠지로의 여름 — Summer (풀 버전)` (`./midi/kikujiro-summer-full.mid`)
   - `키쿠지로의 여름 — Summer` (`./midi/kikujiro-summer.mid`)
 - 마운트 시 `useEffect`에서 `fetch` + `parseMidiArrayBuffer`로 위 MIDI 파일들을 파싱해 곡 목록(`library`) 맨 앞에 자동 등록 (중복 등록 방지)
