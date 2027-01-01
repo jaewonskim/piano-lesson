@@ -1,4 +1,4 @@
-import { CheckCircle2, Info, Plug, RefreshCw, Unplug, Usb, X } from 'lucide-react';
+import { CheckCircle2, Info, Plug, RefreshCw, RotateCcw, Unplug, Usb, X } from 'lucide-react';
 import type { UseWebMidiResult } from '../hooks/useWebMidi';
 
 interface MidiConnectionModalProps {
@@ -9,6 +9,7 @@ interface MidiConnectionModalProps {
 export function MidiConnectionModal({ midi, onClose }: MidiConnectionModalProps) {
   const connectedDevices = midi.devices.filter((d) => d.state === 'connected');
   const signalRecent = midi.lastActivityAt !== null && Date.now() - midi.lastActivityAt < 2500;
+  const isBusy = midi.status === 'connecting' || midi.isRecovering;
 
   return (
     <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label="Web MIDI 장치 연결">
@@ -41,10 +42,49 @@ export function MidiConnectionModal({ midi, onClose }: MidiConnectionModalProps)
 
           {midi.error && (
             <div className="alert-box alert-error">
-              <Info size={18} />
-              <div>
-                <strong>MIDI 연결 오류</strong>
+              <Info size={18} className="alert-icon-fixed" />
+              <div className="alert-body">
+                <strong>
+                  {midi.errorKind === 'platform' && 'Windows / OS MIDI 초기화 오류'}
+                  {midi.errorKind === 'permission' && '브라우저 MIDI 권한 차단'}
+                  {midi.errorKind !== 'platform' && midi.errorKind !== 'permission' && 'MIDI 연결 오류'}
+                </strong>
                 <p>{midi.error}</p>
+
+                {midi.errorKind === 'platform' && (
+                  <ol className="midi-error-steps">
+                    <li>다른 MIDI 앱(MuseScore·DAW) 또는 중복으로 열린 연습 탭을 닫아 주세요.</li>
+                    <li>USB-MIDI 케이블을 뺐다 꽂거나 건반 전원을 껐다 켠 뒤 <strong>MIDI 복구 시도</strong>를 눌러 주세요.</li>
+                    <li>계속 실패하면 Chrome/Edge를 <strong>완전 종료(작업 관리자 백그라운드 포함)</strong> 후 다시 실행해 주세요.</li>
+                  </ol>
+                )}
+
+                {midi.errorKind === 'permission' && (
+                  <ol className="midi-error-steps">
+                    <li>브라우저 주소창 왼쪽 설정 아이콘 → <strong>MIDI 기기</strong> 권한을 <strong>허용</strong>으로 변경해 주세요.</li>
+                    <li>변경 후 아래 <strong>MIDI 복구 시도</strong> 또는 <strong>페이지 새로고침</strong>을 눌러 주세요.</li>
+                  </ol>
+                )}
+
+                <div className="midi-error-actions">
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    disabled={isBusy}
+                    onClick={() => void midi.recover()}
+                  >
+                    <RefreshCw size={14} className={isBusy ? 'spin' : ''} />
+                    {midi.isRecovering ? '복구 시도 중...' : 'MIDI 복구 시도'}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => window.location.reload()}
+                  >
+                    <RotateCcw size={14} />
+                    페이지 새로고침
+                  </button>
+                </div>
               </div>
             </div>
           )}
@@ -52,10 +92,20 @@ export function MidiConnectionModal({ midi, onClose }: MidiConnectionModalProps)
           <div className="midi-status-panel">
             <div className="midi-status-row">
               <span className="status-label">연결 상태</span>
-              <span className={`status-pill ${midi.status === 'connected' ? (connectedDevices.length > 0 ? 'pill-green' : 'pill-amber') : 'pill-gray'}`}>
+              <span
+                className={`status-pill ${
+                  midi.status === 'connected'
+                    ? connectedDevices.length > 0
+                      ? 'pill-green'
+                      : 'pill-amber'
+                    : midi.status === 'error'
+                      ? 'pill-red'
+                      : 'pill-gray'
+                }`}
+              >
                 {midi.status === 'unsupported' && '미지원 브라우저'}
                 {midi.status === 'idle' && '연결 대기 중'}
-                {midi.status === 'connecting' && '연결 요청 중...'}
+                {midi.status === 'connecting' && (midi.isRecovering ? 'MIDI 복구 시도 중...' : '연결 요청 중...')}
                 {midi.status === 'error' && '연결 실패'}
                 {midi.status === 'connected' && (connectedDevices.length > 0 ? `${connectedDevices.length}개 장치 감지됨` : '장치 없음 (권한 허용됨)')}
               </span>
@@ -130,20 +180,36 @@ export function MidiConnectionModal({ midi, onClose }: MidiConnectionModalProps)
                 <Unplug size={15} />
                 연결 해제
               </button>
-              <button type="button" className="btn btn-primary" onClick={() => void midi.connect()}>
-                <RefreshCw size={15} />
+              <button type="button" className="btn btn-primary" disabled={isBusy} onClick={() => void midi.recover()}>
+                <RefreshCw size={15} className={isBusy ? 'spin' : ''} />
                 장치 다시 검색
+              </button>
+            </>
+          ) : midi.status === 'error' ? (
+            <>
+              <button type="button" className="btn btn-ghost" onClick={() => window.location.reload()}>
+                <RotateCcw size={15} />
+                페이지 새로고침
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={!midi.supported || isBusy}
+                onClick={() => void midi.recover()}
+              >
+                <RefreshCw size={15} className={isBusy ? 'spin' : ''} />
+                {midi.isRecovering ? '복구 시도 중...' : 'MIDI 복구 시도'}
               </button>
             </>
           ) : (
             <button
               type="button"
               className="btn btn-primary"
-              disabled={!midi.supported || midi.status === 'connecting'}
+              disabled={!midi.supported || isBusy}
               onClick={() => void midi.connect()}
             >
               <Plug size={15} />
-              {midi.status === 'connecting' ? '연결 중...' : 'MIDI 장치 연결하기'}
+              {isBusy ? '연결 중...' : 'MIDI 장치 연결하기'}
             </button>
           )}
         </div>

@@ -12,6 +12,7 @@ import {
   Layers,
   Music,
   Play,
+  RefreshCw,
   RotateCcw,
   Square,
   Tag,
@@ -851,29 +852,46 @@ export function App() {
             MIDI 파일 열기
           </button>
 
-          <button
-            type="button"
-            className={`midi-btn ${
-              midi.status === 'connected'
-                ? connectedMidiCount > 0
-                  ? 'is-connected'
-                  : 'is-waiting'
-                : ''
-            }`}
-            onClick={() => setShowMidiModal(true)}
-            title="Web MIDI 키보드 연결 설정"
-          >
-            <span className={`midi-dot ${midiPulse ? 'pulse' : ''}`} />
-            <Usb size={14} />
-            <span>
-              {midi.status === 'unsupported' && 'Web MIDI 미지원'}
-              {midi.status === 'idle' && 'MIDI 연결하기'}
-              {midi.status === 'connecting' && '연결 중...'}
-              {midi.status === 'error' && 'MIDI 오류'}
-              {midi.status === 'connected' &&
-                (connectedMidiCount > 0 ? activeMidiDeviceName : '장치 대기 중')}
-            </span>
-          </button>
+          <div className="midi-btn-group">
+            <button
+              type="button"
+              className={`midi-btn ${
+                midi.status === 'connected'
+                  ? connectedMidiCount > 0
+                    ? 'is-connected'
+                    : 'is-waiting'
+                  : midi.status === 'error'
+                    ? 'is-error'
+                    : ''
+              }`}
+              onClick={() => setShowMidiModal(true)}
+              title="Web MIDI 키보드 연결 설정"
+            >
+              <span className={`midi-dot ${midiPulse ? 'pulse' : ''}`} />
+              <Usb size={14} />
+              <span>
+                {midi.status === 'unsupported' && 'Web MIDI 미지원'}
+                {midi.status === 'idle' && 'MIDI 연결하기'}
+                {midi.status === 'connecting' && (midi.isRecovering ? 'MIDI 복구 중...' : '연결 중...')}
+                {midi.status === 'error' && 'MIDI 오류'}
+                {midi.status === 'connected' &&
+                  (connectedMidiCount > 0 ? activeMidiDeviceName : '장치 대기 중')}
+              </span>
+            </button>
+
+            {midi.status === 'error' && (
+              <button
+                type="button"
+                className="midi-recover-chip"
+                onClick={() => void midi.recover()}
+                disabled={midi.isRecovering}
+                title="MIDI 포트 초기화 후 재연결 시도"
+              >
+                <RefreshCw size={13} className={midi.isRecovering ? 'spin' : ''} />
+                복구
+              </button>
+            )}
+          </div>
         </div>
       </header>
 

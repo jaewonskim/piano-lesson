@@ -161,7 +161,8 @@ node scripts/ust_to_midi.mjs --input "<파일.ust>" --output "public/midi/<출�
 | `c79c368` | 전 곡 MIDI 실측 기반 4단계 난이도 재선정 및 난이도 기준표 `WORKLOG.md` 반영 |
 | `c186c22` | **VocaLoader** 참고 사이트 및 곡 확보·변환 워크플로 문서화, `scripts/ust_to_midi.mjs` 추가 및 **Vaundy — 踊り子 (Easy 단선율)** 등록 |
 | `115e0bb` | `vaundy-odoriko-easy.mid` 삭제 (보컬 단선율 반복 과다, `ust_to_midi.mjs` 도구·가이드는 유지) |
-| _(이번 커밋)_ | **DJ Okawari — Flower Dance** 2종 추가 (`C장조 Easy 단선율` + `원곡 Piano B장조`, `뉴에이지 · 피아노` 그룹) |
+| `2ab3c34` | **DJ Okawari — Flower Dance** 2종 추가 (`C장조 Easy 단선율` + `원곡 Piano B장조`, `뉴에이지 · 피아노` 그룹) |
+| _(이번 커밋)_ | MIDI 오류 복구 기능 추가 (`useWebMidi.recover()`, 상단 원클릭 `복구` 버튼, 모달 원인별 안내 및 `MIDI 복구 시도`/`페이지 새로고침` 버튼) |
 
 ---
 
