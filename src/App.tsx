@@ -63,7 +63,6 @@ const SONG_GROUP_ORDER = [
   '지브리 OST',
   '젤다의 전설 OoT',
   '슈퍼 마리오',
-  'J-Pop',
   '기본 샘플',
   '업로드한 곡',
 ] as const;
@@ -272,15 +271,6 @@ const BUNDLED_MIDI_SONGS = [
     fileName: 'mario64-dire-dire-docks.mid',
     title: '[중급] 마리오 64 — Dire, Dire Docks',
     subtitle: '긴 아르페지오·양손 연주(598스텝) · 788음 · 136 BPM',
-  },
-  // J-Pop (1곡)
-  {
-    id: 'local-vaundy-odoriko-easy',
-    group: 'J-Pop',
-    url: './midi/vaundy-odoriko-easy.mid',
-    fileName: 'vaundy-odoriko-easy.mid',
-    title: '[입문] Vaundy — 踊り子 (Odoriko, Easy 단선율)',
-    subtitle: '단선율 · 화음 0% · 검은건반 4% · 14반음(D4–E5) · 157 BPM (VocaLoader UST 변환)',
   },
 ] as const;
 
