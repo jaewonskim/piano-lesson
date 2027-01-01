@@ -64,6 +64,15 @@
 - `public/midi/spirited-away-itsumo-easy.mid` (`3,446 bytes`, 1트랙 511음, 120 BPM) — 센과 치히로의 행방불명 언제나 몇 번이라도 Easy 단선율 (Ichigo's Sheet Music `#2297`)
 - `public/midi/spirited-away-inochi-easy.mid` (`3,545 bytes`, 1트랙 379음, 90 BPM) — 센과 치히로의 행방불명 생명의 이름 Easy 단선율 (Ichigo's Sheet Music `#4627`)
 - `public/midi/kiki-ocean-view-easy.mid` (`7,168 bytes`, 1트랙 689음, 98 BPM) — 마녀 배달부 키키 바다가 보이는 마을 Easy 단선율 (Ichigo's Sheet Music `#4071`)
+- `public/midi/laputa-carrying-you-easy.mid` (`1,576 bytes`, 1트랙 159음, 96 BPM, A단조) — 천공의 성 라퓨타 너를 태우고 Easy 단선율 (`#747` -3반음 이조·오른손 멜로디 추출)
+- `public/midi/laputa-carrying-you-piano.mid` (`3,328 bytes`, 2트랙 356음, 96 BPM, C단조) — 천공의 성 라퓨타 너를 태우고 피아노 (Ichigo's Sheet Music `#747`)
+- `public/midi/totoro-sanpo-easy.mid` (`4,689 bytes`, 1트랙 310음, 120 BPM) — 이웃집 토토로 산책 Easy 단선율 (Ichigo's Sheet Music `#3287`)
+- `public/midi/totoro-kaze-no-toori-michi.mid` (`6,701 bytes`, 1트랙 763음, 96 BPM) — 이웃집 토토로 바람이 지나가는 길 피아노 (Ichigo's Sheet Music `#873`)
+- `public/midi/nausicaa-requiem.mid` (`4,777 bytes`, 1트랙 543음, 102 BPM) — 바람계곡의 나우시카 레퀴엠 피아노 (Ichigo's Sheet Music `#779`)
+- `public/midi/spirited-away-sixth-station.mid` (`5,450 bytes`, 1트랙 599음, 75 BPM) — 센과 치히로 6번째 역 피아노 (Ichigo's Sheet Music `#1650`)
+- `public/midi/mononoke-hime.mid` (`6,752 bytes`, 2트랙 745음, 96 BPM) — 모노노케 히메 피아노 (Ichigo's Sheet Music `#809`)
+- `public/midi/mononoke-ashitaka-and-san.mid` (`7,092 bytes`, 1트랙 826음, 76 BPM, C장조) — 모노노케 히메 아시타카와 산 피아노 (Ichigo's Sheet Music `#804`)
+- `public/midi/porco-rosso-bygone-days.mid` (`13,054 bytes`, 2트랙 1,769음, 72 BPM) — 붉은 돼지 돌아갈 수 없는 날들 콘서트 피아노 (Ichigo's Sheet Music `#4861`)
 - `public/midi/zelda-song-of-storms.mid` (`1,208 bytes`, 1트랙 125음) — 폭풍의 노래 Easy 단선율 (BitMidi `#112983`)
 - `public/midi/zelda-song-of-storms-full.mid` (`7,627 bytes`, 2트랙 844음) — 폭풍의 노래 풀 버전 (BitMidi `#101406`)
 - `public/midi/zelda-sarias-song.mid` (`12,353 bytes`, 2트랙 1,404음) — 사리아의 노래 (BitMidi `#112981`)
@@ -90,7 +99,7 @@
 ## 4. 코드 변경 사항
 
 ### `src/App.tsx` · `src/components/SongLibraryModal.tsx` · `src/lib/songMeta.ts`
-- `BUNDLED_MIDI_SONGS` 상수 추가 (총 **27곡** 자동 등록, 그룹별 정리 및 `[입문]/[초급]/[중급]/[고급]` 난이도 정렬)
+- `BUNDLED_MIDI_SONGS` 상수 추가 (총 **36곡** 자동 등록, 그룹별 정리 및 `[입문]/[초급]/[중급]/[고급]` 난이도 정렬)
 - 곡 선택 UI를 `<select>` 드롭다운에서 **연습 곡 라이브러리 모달(`SongLibraryModal`)**로 개편:
   - 그룹 탭(`전체 / 키쿠지로의 여름 / 지브리 OST / 젤다의 전설 / 슈퍼 마리오 / 뉴에이지 · 피아노 / 기본 샘플 / 업로드한 곡`)
   - 난이도 필터(`입문 / 초급 / 중급 / 고급`) + 실시간 곡명 검색 + 다열 카드 그리드(BPM·음표 수·트랙 수·연주 시간 표시)
@@ -101,12 +110,12 @@
 
 단순 음표 수나 파일명(`Easy`)이 아니라 `@tonejs/midi`로 **동시 타건 비율(polyphony), 최대 화음 수, 양손 동시 비율, 검은건반 비율, 음역(반음 폭), 도약 폭, 초당 음표 수(NPS)**를 실측해 분류합니다.
 
-| 난이도 | 판정 기준 | 내장 곡 (27곡 + 기본 샘플 4곡) |
+| 난이도 | 판정 기준 | 내장 곡 (36곡 + 기본 샘플 4곡) |
 | --- | --- | --- |
-| **입문** | **순수 단선율(동시 화음 0%)** · 검은건반 ≤ 10% · 좁은 음역(≤ 24반음) · 작은 도약 | 젤다 **시간의 노래**, 치히로 **생명의 이름** · **언제나 몇 번이라도**, 키쿠지로 **Summer (Easy)**, 마리오 **지상 테마 (Overworld 단선율)** *(+ 다장조 기초 연습)* |
-| **초급** | 조표(검은건반 17~42%)·옥타브 도약이 있는 단선율, 또는 가벼운 2음·양손(동시 ≤ 25%) 곡 | 하울 **인생의 회전목마 (Easy)**, 키키 **바다가 보이는 마을 (Easy)**, 젤다 **어둠의 녹턴** · **젤다의 자장가**, 마리오 **지하 테마** · **메인 테마 (단음 반주)**, **Flower Dance (C장조 Easy)** *(+ 작은 별 · 환희의 송가)* |
-| **중급** | 본격 양손 동시 연주(35~70%) · 3~5음 화음 포함 · 빠른 템포·연타 또는 긴 아르페지오 | 젤다 **숲의 미뉴에트** · **폭풍의 노래 (Short)**, 마리오 **메인 테마 (왼손 코드)** · **스타맨** · **수중 테마** · **마리오 64 타이틀** · **Dire, Dire Docks** *(+ 엘리제를 위하여)* |
-| **고급** | 대곡 · 4~8음 밀집 화음 · 넓은 음역(52~71반음) · 고속 양손 연주 | 키쿠지로 **Summer** · **Summer (풀 버전)**, **토토로 메인 테마**, 하울 **인생의 회전목마 (Piano)**, 젤다 **폭풍의 노래 (풀 버전)** · **사리아의 노래** · **게루도 계곡**, **Flower Dance (원곡 Piano)** |
+| **입문** | **순수 단선율(동시 화음 0%)** · 검은건반 ≤ 10% · 좁은 음역(≤ 24반음) · 작은 도약 | 라퓨타 **너를 태우고 (A단조 Easy)**, 젤다 **시간의 노래**, 치히로 **생명의 이름** · **언제나 몇 번이라도**, 키쿠지로 **Summer (Easy)**, 마리오 **지상 테마 (Overworld 단선율)** *(+ 다장조 기초 연습)* |
+| **초급** | 조표(검은건반 17~42%)·옥타브 도약이 있는 단선율, 또는 가벼운 2음·양손(동시 ≤ 25%) 곡 | 하울 **인생의 회전목마 (Easy)**, 토토로 **산책 (Easy)**, 키키 **바다가 보이는 마을 (Easy)**, 젤다 **어둠의 녹턴** · **젤다의 자장가**, 마리오 **지하 테마** · **메인 테마 (단음 반주)**, **Flower Dance (C장조 Easy)** *(+ 작은 별 · 환희의 송가)* |
+| **중급** | 본격 양손 동시 연주(35~70%) · 3~5음 화음 포함 · 빠른 템포·연타 또는 긴 아르페지오 | 라퓨타 **너를 태우고 (Piano)**, 나우시카 **레퀴엠**, 치히로 **6번째 역**, **모노노케 히메**, 토토로 **바람이 지나가는 길**, 젤다 **숲의 미뉴에트** · **폭풍의 노래 (Short)**, 마리오 **메인 테마 (왼손 코드)** · **스타맨** · **수중 테마** · **마리오 64 타이틀** · **Dire, Dire Docks** *(+ 엘리제를 위하여)* |
+| **고급** | 대곡 · 4~8음 밀집 화음 · 넓은 음역(52~71반음) · 고속 양손 연주 | 키쿠지로 **Summer** · **Summer (풀 버전)**, 모노노케 **아시타카와 산**, **토토로 메인 테마**, 붉은 돼지 **돌아갈 수 없는 날들**, 하울 **인생의 회전목마 (Piano)**, 젤다 **폭풍의 노래 (풀 버전)** · **사리아의 노래** · **게루도 계곡**, **Flower Dance (원곡 Piano)** |
 
 ---
 
@@ -163,7 +172,9 @@ node scripts/ust_to_midi.mjs --input "<파일.ust>" --output "public/midi/<출�
 | `115e0bb` | `vaundy-odoriko-easy.mid` 삭제 (보컬 단선율 반복 과다, `ust_to_midi.mjs` 도구·가이드는 유지) |
 | `2ab3c34` | **DJ Okawari — Flower Dance** 2종 추가 (`C장조 Easy 단선율` + `원곡 Piano B장조`, `뉴에이지 · 피아노` 그룹) |
 | `369879c` | MIDI 오류 복구 기능 추가 (`useWebMidi.recover()`, 상단 원클릭 `복구` 버튼, 모달 원인별 안내) |
-| _(이번 커밋)_ | `Platform dependent initialization failed` 자동 복구 감지 추가 — 케이블 분리 시 자동으로 `장치 대기 중` 진입 후 재연결 자동 인식 |
+| `644696d` | `Platform dependent initialization failed` 자동 복구 감지 추가 — 케이블 분리 시 자동으로 `장치 대기 중` 진입 후 재연결 자동 인식 |
+| `9f40be3` | 그룹명 `젤다의 전설 OoT` → `젤다의 전설`로 정리 |
+| _(이번 커밋)_ | 지브리 OST 9곡 추가 (라퓨타 너를 태우고 Easy/Piano, 토토로 산책/바람이 지나가는 길, 나우시카 레퀴엠, 치히로 6번째 역, 모노노케 히메/아시타카와 산, 붉은 돼지 돌아갈 수 없는 날들) — 총 36곡 |
 
 ---
 
