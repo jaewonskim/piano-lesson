@@ -27,6 +27,8 @@
 | **kunstderfuge.com** | https://www.kunstderfuge.com | 바흐·모차르트·베토벤·쇼팽 등 약 19,300개의 클래식 MIDI 보유 (무료 하루 5곡, 무제한·ZIP 일괄 다운로드는 구독) |
 | **Classical Piano Midi Page** | http://www.piano-midi.de | 바흐·베토벤·브람스·쇼팽·드뷔시·리스트·모차르트 등 주요 피아노 작품 MIDI 및 MP3 시퀀스 제공 |
 | **IMSLP** | https://imslp.org | 퍼블릭 도메인 클래식 악보(PDF)가 가장 방대한 사이트, 곡에 따라 기여자가 올린 MIDI 파일도 다운로드 가능 |
+| **MuseScore** | https://musescore.com | K-POP 커버·OST가 가장 많으며 곡에 따라 PDF·MIDI 다운로드 가능 (일부 구독 필요) |
+| **GitHub (DBraun/kpop_midi)** | https://github.com/DBraun/kpop_midi | 피아노 코드 진행 위주의 소규모 K-POP MIDI 모음 |
 
 ---
 
