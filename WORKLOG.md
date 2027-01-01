@@ -27,7 +27,7 @@
 | **kunstderfuge.com** | https://www.kunstderfuge.com | 바흐·모차르트·베토벤·쇼팽 등 약 19,300개의 클래식 MIDI 보유 (무료 하루 5곡, 무제한·ZIP 일괄 다운로드는 구독) |
 | **Classical Piano Midi Page** | http://www.piano-midi.de | 바흐·베토벤·브람스·쇼팽·드뷔시·리스트·모차르트 등 주요 피아노 작품 MIDI 및 MP3 시퀀스 제공 |
 | **IMSLP** | https://imslp.org | 퍼블릭 도메인 클래식 악보(PDF)가 가장 방대한 사이트, 곡에 따라 기여자가 올린 MIDI 파일도 다운로드 가능 |
-| **MuseScore** | https://musescore.com | K-POP 커버·OST가 가장 많으며 곡에 따라 PDF·MIDI 다운로드 가능 (일부 구독 필요) |
+| **MuseScore** | https://musescore.com | 피아노 PDF와 MIDI 다수, K-POP 커버·OST 풍부 — 무료 다운로드 가능한 악보·MIDI만 골라서 활용 (일부 유료/구독 필요) |
 | **GitHub (DBraun/kpop_midi)** | https://github.com/DBraun/kpop_midi | 피아노 코드 진행 위주의 소규모 K-POP MIDI 모음 |
 
 ---
@@ -126,7 +126,9 @@ node scripts/gen_easy_midi.mjs
 | `28f270e` | 젤다의 전설 시간의 노래 Easy 단선율 추가 |
 | `6b969e7` | 지브리 Easy 4곡 추가 (이웃집 토토로, 센과 치히로의 행방불명 2곡, 마녀 배달부 키키) |
 | `f1c5203` | `WORKLOG.md` 내장 곡 15곡 요약 및 변경 이력 최종 동기화 |
-| _(로컬 변경)_ | 슈퍼 마리오 8곡 + 젤다 워프곡 2곡(숲의 미뉴에트, 어둠의 녹턴) 추가, 난이도 태그(`[입문]~[고급]`) 및 `<optgroup>` 그룹 선택 UI 적용 |
+| `5f3befb` | 슈퍼 마리오 8곡 + 젤다 워프곡 2곡(숲의 미뉴에트, 어둠의 녹턴) 추가, 난이도 태그(`[입문]~[고급]`) 및 `<optgroup>` 그룹 선택 UI 적용 |
+| `675f6cc` | K-POP MIDI 참고 사이트(MuseScore, `DBraun/kpop_midi`) 추가 |
+| _(로컬 변경)_ | 곡 선택 드롭다운을 **연습 곡 라이브러리 모달**(`SongLibraryModal`)로 개편 — 그룹 탭·난이도 필터·실시간 검색·다열 카드 그리드 적용 |
 
 ---
 

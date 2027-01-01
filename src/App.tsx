@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   FileMusic,
@@ -32,6 +33,8 @@ import { GrandStaffScore } from './components/GrandStaffScore';
 import { VirtualPiano } from './components/VirtualPiano';
 import { MidiConnectionModal } from './components/MidiConnectionModal';
 import { TrackSettingsModal } from './components/TrackSettingsModal';
+import { SongLibraryModal } from './components/SongLibraryModal';
+import { difficultyClassName, parseSongDisplayMeta } from './lib/songMeta';
 
 const PC_KEYBOARD_TO_MIDI: Record<string, number> = {
   a: 60, // C4
@@ -303,6 +306,7 @@ export function App() {
   const [completedDurationSec, setCompletedDurationSec] = useState<number>(0);
 
   const [isPreviewing, setIsPreviewing] = useState(false);
+  const [showSongModal, setShowSongModal] = useState(false);
   const [showMidiModal, setShowMidiModal] = useState(false);
   const [showTrackModal, setShowTrackModal] = useState(false);
   const [isDraggingFile, setIsDraggingFile] = useState(false);
@@ -317,6 +321,8 @@ export function App() {
     () => library.find((s) => s.id === selectedSongId) ?? library[0],
     [library, selectedSongId],
   );
+
+  const activeSongMeta = useMemo(() => parseSongDisplayMeta(activeSong), [activeSong]);
 
   const groupedLibrary = useMemo(() => {
     const buckets = new Map<string, ParsedMidiSong[]>();
@@ -522,6 +528,8 @@ export function App() {
 
   // Computer keyboard shortcuts for testing without physical hardware
   useEffect(() => {
+    if (showSongModal || showMidiModal || showTrackModal) return;
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
@@ -563,7 +571,7 @@ export function App() {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
     };
-  }, [handleNoteOn, handleNoteOff, resetProgress]);
+  }, [handleNoteOn, handleNoteOff, resetProgress, showSongModal, showMidiModal, showTrackModal]);
 
   // Select song helper
   const handleSelectSong = (song: ParsedMidiSong) => {
@@ -781,27 +789,29 @@ export function App() {
         </div>
 
         <div className="topbar-actions">
-          <div className="song-select-wrap" title="연습 곡 선택">
-            <FileMusic size={15} color="#64748b" />
-            <select
-              value={activeSong.id}
-              onChange={(e) => {
-                const found = library.find((s) => s.id === e.target.value);
-                if (found) handleSelectSong(found);
-              }}
-              aria-label="연습 곡 선택"
-            >
-              {groupedLibrary.map((group) => (
-                <optgroup key={group.label} label={group.label}>
-                  {group.songs.map((song) => (
-                    <option key={song.id} value={song.id}>
-                      {song.title}
-                    </option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
-          </div>
+          <button
+            type="button"
+            className="song-picker-btn"
+            onClick={() => setShowSongModal(true)}
+            title="연습 곡 라이브러리 열기"
+            aria-label="연습 곡 선택"
+          >
+            <FileMusic size={15} className="song-picker-icon" />
+            {(activeSong.source === 'upload' || activeSongMeta.difficulty) && (
+              <span
+                className={`diff-badge diff-badge-sm ${
+                  activeSong.source === 'upload'
+                    ? 'diff-custom'
+                    : difficultyClassName(activeSongMeta.difficulty)
+                }`}
+              >
+                {activeSong.source === 'upload' ? '업로드' : activeSongMeta.difficulty}
+              </span>
+            )}
+            <span className="song-picker-title">{activeSongMeta.cleanTitle}</span>
+            <span className="song-picker-count">{library.length}곡</span>
+            <ChevronDown size={14} className="song-picker-chevron" />
+          </button>
 
           <input
             ref={fileInputRef}
@@ -1161,6 +1171,16 @@ export function App() {
       )}
 
       {/* Modals */}
+      {showSongModal && (
+        <SongLibraryModal
+          groups={groupedLibrary}
+          activeSongId={activeSong.id}
+          onSelectSong={handleSelectSong}
+          onOpenUpload={() => fileInputRef.current?.click()}
+          onClose={() => setShowSongModal(false)}
+        />
+      )}
+
       {showMidiModal && (
         <MidiConnectionModal midi={midi} onClose={() => setShowMidiModal(false)} />
       )}
