@@ -53,9 +53,19 @@ export function MidiConnectionModal({ midi, onClose }: MidiConnectionModalProps)
 
                 {midi.errorKind === 'platform' && (
                   <ol className="midi-error-steps">
-                    <li>다른 MIDI 앱(MuseScore·DAW) 또는 중복으로 열린 연습 탭을 닫아 주세요.</li>
-                    <li>USB-MIDI 케이블을 뺐다 꽂거나 건반 전원을 껐다 켠 뒤 <strong>MIDI 복구 시도</strong>를 눌러 주세요.</li>
-                    <li>계속 실패하면 Chrome/Edge를 <strong>완전 종료(작업 관리자 백그라운드 포함)</strong> 후 다시 실행해 주세요.</li>
+                    <li>
+                      <strong>USB 케이블을 먼저 뽑거나 건반 전원을 꺼 주세요.</strong>
+                      {midi.isAutoWatching && ' (자동 감지 중 — 뽑으면 잠시 후 "장치 대기 중"으로 바뀝니다)'}
+                    </li>
+                    <li>
+                      뽑은 상태에서 <strong>MIDI 복구 시도</strong>를 눌러 <strong>장치 대기 중</strong> 상태로 전환되게 합니다.
+                    </li>
+                    <li>
+                      <strong>장치 대기 중</strong>이 표시되면 USB 케이블을 다시 연결(또는 전원 ON)하면 자동으로 인식됩니다.
+                    </li>
+                    <li>
+                      다른 MIDI 앱·중복 탭이 켜져 있다면 닫고, 계속 안 되면 브라우저를 완전 종료 후 재실행해 주세요.
+                    </li>
                   </ol>
                 )}
 

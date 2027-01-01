@@ -18,6 +18,7 @@ export interface UseWebMidiResult {
   error: string | null;
   errorKind: MidiErrorKind | null;
   isRecovering: boolean;
+  isAutoWatching: boolean;
   lastActivityAt: number | null;
   lastMessageLabel: string | null;
   connect: () => Promise<void>;
@@ -73,6 +74,7 @@ export function useWebMidi({ onNoteOn, onNoteOff }: UseWebMidiOptions): UseWebMi
   const [error, setError] = useState<string | null>(null);
   const [errorKind, setErrorKind] = useState<MidiErrorKind | null>(null);
   const [isRecovering, setIsRecovering] = useState<boolean>(false);
+  const [autoWatchTimedOut, setAutoWatchTimedOut] = useState<boolean>(false);
   const [lastActivityAt, setLastActivityAt] = useState<number | null>(null);
   const [lastMessageLabel, setLastMessageLabel] = useState<string | null>(null);
 
@@ -196,6 +198,7 @@ export function useWebMidi({ onNoteOn, onNoteOff }: UseWebMidiOptions): UseWebMi
     setStatus('connecting');
     setError(null);
     setErrorKind(null);
+    setAutoWatchTimedOut(false);
     try {
       await releaseMidiAccess();
       const access = await navigator.requestMIDIAccess({ sysex: false });
@@ -225,6 +228,7 @@ export function useWebMidi({ onNoteOn, onNoteOff }: UseWebMidiOptions): UseWebMi
     setStatus('connecting');
     setError(null);
     setErrorKind(null);
+    setAutoWatchTimedOut(false);
     setDevices([]);
     setSelectedDeviceId('all');
 
@@ -273,6 +277,44 @@ export function useWebMidi({ onNoteOn, onNoteOff }: UseWebMidiOptions): UseWebMi
     };
   }, [releaseMidiAccess]);
 
+  const isAutoWatching =
+    supported && status === 'error' && errorKind === 'platform' && !isRecovering && !autoWatchTimedOut;
+
+  // When OS/platform MIDI initialization fails (e.g. cable plugged in while port is stuck),
+  // gently poll while the tab is visible so the moment the user unplugs the cable,
+  // MIDIAccess initializes into "장치 대기 중" and onstatechange auto-detects replug!
+  useEffect(() => {
+    if (!isAutoWatching) return;
+
+    let cancelled = false;
+    let attempts = 0;
+    const MAX_ATTEMPTS = 24; // ~60 seconds
+
+    const timer = window.setInterval(async () => {
+      if (cancelled || !mountedRef.current) return;
+      if (document.visibilityState !== 'visible') return;
+      if (attempts >= MAX_ATTEMPTS) {
+        window.clearInterval(timer);
+        setAutoWatchTimedOut(true);
+        return;
+      }
+      attempts += 1;
+      try {
+        const access = await navigator.requestMIDIAccess({ sysex: false });
+        if (cancelled || !mountedRef.current) return;
+        window.clearInterval(timer);
+        attachAccess(access);
+      } catch {
+        // Still failing (e.g., cable still plugged in); wait for next tick
+      }
+    }, 2500);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+    };
+  }, [isAutoWatching, attachAccess]);
+
   // Automatically check if MIDI permission is already granted so returning users auto-connect seamlessly
   useEffect(() => {
     if (!supported || !navigator.permissions) return;
@@ -301,6 +343,7 @@ export function useWebMidi({ onNoteOn, onNoteOff }: UseWebMidiOptions): UseWebMi
     error,
     errorKind,
     isRecovering,
+    isAutoWatching,
     lastActivityAt,
     lastMessageLabel,
     connect,
