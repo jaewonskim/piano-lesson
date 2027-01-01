@@ -63,6 +63,7 @@ const SONG_GROUP_ORDER = [
   '지브리 OST',
   '젤다의 전설 OoT',
   '슈퍼 마리오',
+  '뉴에이지 · 피아노',
   '기본 샘플',
   '업로드한 곡',
 ] as const;
@@ -271,6 +272,23 @@ const BUNDLED_MIDI_SONGS = [
     fileName: 'mario64-dire-dire-docks.mid',
     title: '[중급] 마리오 64 — Dire, Dire Docks',
     subtitle: '긴 아르페지오·양손 연주(598스텝) · 788음 · 136 BPM',
+  },
+  // 뉴에이지 · 피아노 (2곡)
+  {
+    id: 'local-flower-dance-easy',
+    group: '뉴에이지 · 피아노',
+    url: './midi/flower-dance-easy.mid',
+    fileName: 'flower-dance-easy.mid',
+    title: '[초급] DJ Okawari — Flower Dance (C장조 Easy 단선율)',
+    subtitle: '단선율 · 흰건반 98%(검은건반 2%) · 1,241음 · 80→101 BPM',
+  },
+  {
+    id: 'local-flower-dance-piano',
+    group: '뉴에이지 · 피아노',
+    url: './midi/flower-dance-piano.mid',
+    fileName: 'flower-dance-piano.mid',
+    title: '[고급] DJ Okawari — Flower Dance (원곡 Piano, B장조)',
+    subtitle: '양손 2트랙(최대 5음) · 검은건반 75% · 2,392음 · 80→101 BPM',
   },
 ] as const;
 
