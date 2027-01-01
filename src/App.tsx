@@ -62,7 +62,7 @@ const PRACTICE_MODES: { value: PracticeMode; label: string }[] = [
 const SONG_GROUP_ORDER = [
   '키쿠지로의 여름',
   '지브리 OST',
-  '젤다의 전설 OoT',
+  '젤다의 전설',
   '슈퍼 마리오',
   '뉴에이지 · 피아노',
   '기본 샘플',
@@ -144,10 +144,10 @@ const BUNDLED_MIDI_SONGS = [
     title: '[고급] 하울의 움직이는 성 — 인생의 회전목마 (Piano)',
     subtitle: '양손 대곡(최대 8음) · 2,488음 · 136 BPM (Piano Stories)',
   },
-  // 젤다의 전설 OoT (8곡)
+  // 젤다의 전설 (8곡)
   {
     id: 'local-zelda-song-of-time',
-    group: '젤다의 전설 OoT',
+    group: '젤다의 전설',
     url: './midi/zelda-song-of-time.mid',
     fileName: 'zelda-song-of-time.mid',
     title: '[입문] 시간의 노래 (단선율)',
@@ -155,7 +155,7 @@ const BUNDLED_MIDI_SONGS = [
   },
   {
     id: 'local-zelda-nocturne-of-shadow',
-    group: '젤다의 전설 OoT',
+    group: '젤다의 전설',
     url: './midi/zelda-nocturne-of-shadow.mid',
     fileName: 'zelda-nocturne-of-shadow.mid',
     title: '[초급] 어둠의 녹턴 (Nocturne of Shadow)',
@@ -163,7 +163,7 @@ const BUNDLED_MIDI_SONGS = [
   },
   {
     id: 'local-zelda-lullaby',
-    group: '젤다의 전설 OoT',
+    group: '젤다의 전설',
     url: './midi/zelda-lullaby.mid',
     fileName: 'zelda-lullaby.mid',
     title: '[초급] 젤다의 자장가 (Zelda’s Lullaby)',
@@ -171,7 +171,7 @@ const BUNDLED_MIDI_SONGS = [
   },
   {
     id: 'local-zelda-minuet-of-forest',
-    group: '젤다의 전설 OoT',
+    group: '젤다의 전설',
     url: './midi/zelda-minuet-of-forest.mid',
     fileName: 'zelda-minuet-of-forest.mid',
     title: '[중급] 숲의 미뉴에트 (Minuet of Forest)',
@@ -179,7 +179,7 @@ const BUNDLED_MIDI_SONGS = [
   },
   {
     id: 'local-zelda-song-of-storms-easy',
-    group: '젤다의 전설 OoT',
+    group: '젤다의 전설',
     url: './midi/zelda-song-of-storms.mid',
     fileName: 'zelda-song-of-storms.mid',
     title: '[중급] 폭풍의 노래 (Short)',
@@ -187,7 +187,7 @@ const BUNDLED_MIDI_SONGS = [
   },
   {
     id: 'local-zelda-song-of-storms-full',
-    group: '젤다의 전설 OoT',
+    group: '젤다의 전설',
     url: './midi/zelda-song-of-storms-full.mid',
     fileName: 'zelda-song-of-storms-full.mid',
     title: '[고급] 폭풍의 노래 (풀 버전)',
@@ -195,7 +195,7 @@ const BUNDLED_MIDI_SONGS = [
   },
   {
     id: 'local-zelda-sarias-song',
-    group: '젤다의 전설 OoT',
+    group: '젤다의 전설',
     url: './midi/zelda-sarias-song.mid',
     fileName: 'zelda-sarias-song.mid',
     title: '[고급] 사리아의 노래 (Saria’s Song)',
@@ -203,7 +203,7 @@ const BUNDLED_MIDI_SONGS = [
   },
   {
     id: 'local-zelda-gerudo-valley',
-    group: '젤다의 전설 OoT',
+    group: '젤다의 전설',
     url: './midi/zelda-gerudo-valley.mid',
     fileName: 'zelda-gerudo-valley.mid',
     title: '[고급] 게루도 계곡 (Gerudo Valley)',

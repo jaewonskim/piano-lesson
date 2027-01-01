@@ -92,7 +92,7 @@
 ### `src/App.tsx` · `src/components/SongLibraryModal.tsx` · `src/lib/songMeta.ts`
 - `BUNDLED_MIDI_SONGS` 상수 추가 (총 **27곡** 자동 등록, 그룹별 정리 및 `[입문]/[초급]/[중급]/[고급]` 난이도 정렬)
 - 곡 선택 UI를 `<select>` 드롭다운에서 **연습 곡 라이브러리 모달(`SongLibraryModal`)**로 개편:
-  - 그룹 탭(`전체 / 키쿠지로의 여름 / 지브리 OST / 젤다의 전설 OoT / 슈퍼 마리오 / 뉴에이지 · 피아노 / 기본 샘플 / 업로드한 곡`)
+  - 그룹 탭(`전체 / 키쿠지로의 여름 / 지브리 OST / 젤다의 전설 / 슈퍼 마리오 / 뉴에이지 · 피아노 / 기본 샘플 / 업로드한 곡`)
   - 난이도 필터(`입문 / 초급 / 중급 / 고급`) + 실시간 곡명 검색 + 다열 카드 그리드(BPM·음표 수·트랙 수·연주 시간 표시)
 - 마운트 시 `useEffect`에서 `fetch` + `parseMidiArrayBuffer`로 위 MIDI 파일들을 파싱해 곡 목록(`library`) 맨 앞에 자동 등록 (중복 등록 방지)
 - `vite.config.ts`에 `base: './'`가 설정되어 있어 로컬 개발 서버와 GitHub Pages 하위 경로(`/piano-lesson/`) 모두 정상 동작
