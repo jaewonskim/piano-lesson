@@ -29,7 +29,19 @@
 | **IMSLP** | https://imslp.org | 퍼블릭 도메인 클래식 악보(PDF)가 가장 방대한 사이트, 곡에 따라 기여자가 올린 MIDI 파일도 다운로드 가능 |
 | **MuseScore** | https://musescore.com | 피아노 PDF와 MIDI 다수, K-POP 커버·OST 풍부 — 무료 다운로드 가능한 악보·MIDI만 골라서 활용 (일부 유료/구독 필요) |
 | **GitHub (DBraun/kpop_midi)** | https://github.com/DBraun/kpop_midi | 피아노 코드 진행 위주의 소규모 K-POP MIDI 모음 |
-| **PopPiano** | https://www.poppiano.org | 가수별로 팝·가요 피아노 악보를 검색해 가져올 수 있는 사이트 |
+| **VocaLoader** | https://vocaloader.app | J-Pop·애니·보컬로이드 `.ust` 보컬 멜로디 시퀀스를 비로그인 무료 다운로드 가능 (`scripts/ust_to_midi.mjs`로 단선율 Easy MIDI 변환) |
+
+### 신규 곡 확보·추가 워크플로
+1. **비로그인 공개 MIDI 직링크** (`BitMidi`, `Ichigo's Sheet Music`, `Mutopia Project`, `piano-midi.de` 등)
+   - `.mid` 파일을 `public/midi/`에 저장 → `@tonejs/midi`로 트랙·동시 화음·검은건반·음역 실측 → `src/App.tsx`의 `BUNDLED_MIDI_SONGS`에 그룹·난이도 태그와 함께 등록
+2. **VocaLoader `.ust` 보컬 멜로디 → 단선율 Easy MIDI 변환** (`https://vocaloader.app/sequences/<id>`)
+   - 비로그인 무료 GET으로 `.ust` 다운로드 가능 (J-Pop·애니 최신곡 단선율 확보에 매우 유용)
+   - `scripts/ust_to_midi.mjs`로 변환:
+     - 남성 보컬 등 낮은 음역(`C4` 미만 포함)은 `--transpose 12`로 +1옥타브 올려 오른손 높은음자리표에 맞춤
+     - `--max-rest-bars 1`로 보컬 없는 긴 전주(수십 마디)를 제거하고, 간주 쉼표는 4/4 박자 정렬을 유지한 채 1마디로 압축
+3. **로그인·구독·봇 차단이 있는 사이트** (`MuseScore`, `MidiShow`, `PopPiano` 등)
+   - 자동 다운로드가 불가하므로, 브라우저에서 직접 `.mid`(또는 Easy `.pdf`)를 내려받아 워크스페이스 루트(`E:\프로그램\MIDI연습\`)에 보관
+   - `.mid`는 바로 `public/midi/`로 복사해 실측 난이도 분류 후 등록, Easy `.pdf`/스캔 악보는 `scripts/gen_easy_midi.mjs` 방식 또는 MuseScore로 MIDI 변환 후 등록
 
 ---
 
@@ -40,6 +52,7 @@
 - `Kikujiro - Summer.mid` (`9,482 bytes`, `MThd`, Format 1, 2 Tracks, PPQN 256, SHA-256 앞자리 `2A4D58334C85`) — BitMidi (Ichigo's `pierules321` 버전과 동일 파일)
 - `Kikujiro - Summer (full version - illinattta).mid` (`13,828 bytes`, `MThd`, SHA-256 앞자리 `7368EC2F5413`) — Ichigo's Sheet Music
 - `Kikujiro - Summer (full version - illinattta).pdf` (`145,062 bytes`, `%PDF`, SHA-256 앞자리 `EB5AB3854A81`) — Ichigo's Sheet Music
+- `Vaundy - Odoriko.ust` (`174,000 bytes`, 157 BPM, 308음) — VocaLoader `#368` (`slashhearts`) 보컬 멜로디 UST 원본
 
 ### 앱 번들 (`public/midi/`)
 - `public/midi/kikujiro-summer-easy.mid` (`4,100 bytes`) — 키쿠지로의 여름 Easy
@@ -67,6 +80,7 @@
 - `public/midi/mario-underwater.mid` (`3,931 bytes`, 2트랙 390음, 220 BPM) — 슈퍼 마리오 브라더스 수중 테마 (BitMidi `#98160`)
 - `public/midi/mario64-title-easy.mid` (`2,792 bytes`, 2트랙 288음, 175 BPM) — 슈퍼 마리오 64 타이틀 Easy 피아노 (BitMidi `#98146`)
 - `public/midi/mario64-dire-dire-docks.mid` (`9,364 bytes`, 1트랙 788음, 136 BPM) — 슈퍼 마리오 64 Dire, Dire Docks (BitMidi `#98128`)
+- `public/midi/vaundy-odoriko-easy.mid` (`2,949 bytes`, 1트랙 308음, 157 BPM, D4–E5) — Vaundy 踊り子 Easy 단선율 (VocaLoader `#368` UST → `scripts/ust_to_midi.mjs` 변환)
 
 > **참고**: 저장소가 Public인 경우 저작권이 있는 곡의 MIDI 파일이 외부에 공개되므로, 개인 연습용으로만 사용할 때는 저장소를 Private으로 전환하거나 `public/midi/` 대신 로컬에서 드래그 앤 드롭으로 열어 사용하는 것을 권장합니다.
 
@@ -75,9 +89,9 @@
 ## 4. 코드 변경 사항
 
 ### `src/App.tsx` · `src/components/SongLibraryModal.tsx` · `src/lib/songMeta.ts`
-- `BUNDLED_MIDI_SONGS` 상수 추가 (총 **25곡** 자동 등록, 그룹별 정리 및 `[입문]/[초급]/[중급]/[고급]` 난이도 정렬)
+- `BUNDLED_MIDI_SONGS` 상수 추가 (총 **26곡** 자동 등록, 그룹별 정리 및 `[입문]/[초급]/[중급]/[고급]` 난이도 정렬)
 - 곡 선택 UI를 `<select>` 드롭다운에서 **연습 곡 라이브러리 모달(`SongLibraryModal`)**로 개편:
-  - 그룹 탭(`전체 / 키쿠지로의 여름 / 지브리 OST / 젤다의 전설 OoT / 슈퍼 마리오 / 기본 샘플 / 업로드한 곡`)
+  - 그룹 탭(`전체 / 키쿠지로의 여름 / 지브리 OST / 젤다의 전설 OoT / 슈퍼 마리오 / J-Pop / 기본 샘플 / 업로드한 곡`)
   - 난이도 필터(`입문 / 초급 / 중급 / 고급`) + 실시간 곡명 검색 + 다열 카드 그리드(BPM·음표 수·트랙 수·연주 시간 표시)
 - 마운트 시 `useEffect`에서 `fetch` + `parseMidiArrayBuffer`로 위 MIDI 파일들을 파싱해 곡 목록(`library`) 맨 앞에 자동 등록 (중복 등록 방지)
 - `vite.config.ts`에 `base: './'`가 설정되어 있어 로컬 개발 서버와 GitHub Pages 하위 경로(`/piano-lesson/`) 모두 정상 동작
@@ -86,9 +100,9 @@
 
 단순 음표 수나 파일명(`Easy`)이 아니라 `@tonejs/midi`로 **동시 타건 비율(polyphony), 최대 화음 수, 양손 동시 비율, 검은건반 비율, 음역(반음 폭), 도약 폭, 초당 음표 수(NPS)**를 실측해 분류합니다.
 
-| 난이도 | 판정 기준 | 내장 곡 (25곡 + 기본 샘플 4곡) |
+| 난이도 | 판정 기준 | 내장 곡 (26곡 + 기본 샘플 4곡) |
 | --- | --- | --- |
-| **입문** | **순수 단선율(동시 화음 0%)** · 검은건반 ≤ 10% · 좁은 음역(≤ 24반음) · 작은 도약 | 젤다 **시간의 노래**, 치히로 **생명의 이름** · **언제나 몇 번이라도**, 키쿠지로 **Summer (Easy)**, 마리오 **지상 테마 (Overworld 단선율)** *(+ 다장조 기초 연습)* |
+| **입문** | **순수 단선율(동시 화음 0%)** · 검은건반 ≤ 10% · 좁은 음역(≤ 24반음) · 작은 도약 | 젤다 **시간의 노래**, 치히로 **생명의 이름** · **언제나 몇 번이라도**, 키쿠지로 **Summer (Easy)**, 마리오 **지상 테마 (Overworld 단선율)**, J-Pop **Vaundy — 踊り子 (Easy)** *(+ 다장조 기초 연습)* |
 | **초급** | 조표(검은건반 17~42%)·옥타브 도약이 있는 단선율, 또는 가벼운 2음·양손(동시 ≤ 25%) 곡 | 하울 **인생의 회전목마 (Easy)**, 키키 **바다가 보이는 마을 (Easy)**, 젤다 **어둠의 녹턴** · **젤다의 자장가**, 마리오 **지하 테마** · **메인 테마 (단음 반주)** *(+ 작은 별 · 환희의 송가)* |
 | **중급** | 본격 양손 동시 연주(35~70%) · 3~5음 화음 포함 · 빠른 템포·연타 또는 긴 아르페지오 | 젤다 **숲의 미뉴에트** · **폭풍의 노래 (Short)**, 마리오 **메인 테마 (왼손 코드)** · **스타맨** · **수중 테마** · **마리오 64 타이틀** · **Dire, Dire Docks** *(+ 엘리제를 위하여)* |
 | **고급** | 대곡 · 4~8음 밀집 화음 · 넓은 음역(52~71반음) · 고속 양손 연주 | 키쿠지로 **Summer** · **Summer (풀 버전)**, **토토로 메인 테마**, 하울 **인생의 회전목마 (Piano)**, 젤다 **폭풍의 노래 (풀 버전)** · **사리아의 노래** · **게루도 계곡** |
@@ -111,6 +125,9 @@ npm run build
 
 # 스캔 기반 Easy MIDI 재생성 (마디 수정 후 실행)
 node scripts/gen_easy_midi.mjs
+
+# VocaLoader 등 UST 보컬 멜로디 → 단선율 Easy MIDI 변환
+node scripts/ust_to_midi.mjs --input "<파일.ust>" --output "public/midi/<출력.mid>" --transpose 12 --key G --max-rest-bars 1
 ```
 
 ### Git 원격 구성
@@ -140,7 +157,8 @@ node scripts/gen_easy_midi.mjs
 | `5f3befb` | 슈퍼 마리오 8곡 + 젤다 워프곡 2곡(숲의 미뉴에트, 어둠의 녹턴) 추가, 난이도 태그(`[입문]~[고급]`) 및 `<optgroup>` 그룹 선택 UI 적용 |
 | `675f6cc` | K-POP MIDI 참고 사이트(MuseScore, `DBraun/kpop_midi`) 추가 |
 | `7c70aa0` | 곡 선택 드롭다운을 **연습 곡 라이브러리 모달**(`SongLibraryModal`)로 개편 — 그룹 탭·난이도 필터·실시간 검색·다열 카드 그리드 적용 |
-| _(이번 커밋)_ | 전 곡 MIDI 실측 기반 4단계 난이도 재선정, 난이도 기준표 및 PopPiano 참고 사이트 `WORKLOG.md` 반영 |
+| `c79c368` | 전 곡 MIDI 실측 기반 4단계 난이도 재선정 및 난이도 기준표 `WORKLOG.md` 반영 |
+| _(이번 커밋)_ | **VocaLoader** 참고 사이트 및 곡 확보·변환 워크플로 문서화, `scripts/ust_to_midi.mjs` 추가 및 **Vaundy — 踊り子 (Easy 단선율)** 등록 (`J-Pop` 그룹) |
 
 ---
 
