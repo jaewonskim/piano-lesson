@@ -33,7 +33,7 @@
 
 ### 신규 곡 확보·추가 워크플로
 1. **비로그인 공개 MIDI 직링크** (`BitMidi`, `Ichigo's Sheet Music`, `Mutopia Project`, `piano-midi.de` 등)
-   - `.mid` 파일을 `public/midi/`에 저장 → `@tonejs/midi`로 트랙·동시 화음·검은건반·음역 실측 → `src/App.tsx`의 `BUNDLED_MIDI_SONGS`에 그룹·난이도 태그와 함께 등록
+   - `.mid` 파일을 `public/midi/`에 저장 → `@tonejs/midi`로 트랙·동시 화음·검은건반·음역 실측 → `src/lib/bundledCatalog.ts`의 `BUNDLED_MIDI_SONGS`에 그룹·난이도 태그·메타데이터와 함께 등록
 2. **VocaLoader `.ust` 보컬 멜로디 → 단선율 Easy MIDI 변환** (`https://vocaloader.app/sequences/<id>`)
    - 비로그인 무료 GET으로 `.ust` 다운로드 가능 (J-Pop·애니 최신곡 단선율 확보에 매우 유용)
    - `scripts/ust_to_midi.mjs`로 변환:
@@ -176,7 +176,7 @@ node scripts/ust_to_midi.mjs --input "<파일.ust>" --output "public/midi/<출�
 | `9f40be3` | 그룹명 `젤다의 전설 OoT` → `젤다의 전설`로 정리 |
 | `fc8d742` | 지브리 OST 9곡 추가 (라퓨타 너를 태우고 Easy/Piano, 토토로 산책/바람이 지나가는 길, 나우시카 레퀴엠, 치히로 6번째 역, 모노노케 히메/아시타카와 산, 붉은 돼지 돌아갈 수 없는 날들) — 총 36곡 |
 | `d1f6713` | 전 곡 난이도 재점검(빠른 음표·낮은음자리표·C4 보표 교차·옥타브 도약 반영) — 5곡 상향 조정 |
-| _(이번 커밋)_ | 초기 곡 로딩 딜레이 제거 — `src/lib/bundledCatalog.ts` 정적 카탈로그 분리 및 클릭 시 온디맨드 지연 로딩·캐시 적용 |
+| `460fc35` | 초기 곡 로딩 딜레이 제거 — `src/lib/bundledCatalog.ts` 정적 카탈로그 분리 및 클릭 시 온디맨드 지연 로딩·캐시 적용 |
 
 ---
 
