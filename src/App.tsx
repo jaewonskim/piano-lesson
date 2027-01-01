@@ -55,6 +55,23 @@ const PRACTICE_MODES: { value: PracticeMode; label: string }[] = [
   { value: 'left', label: '왼손' },
 ];
 
+const BUNDLED_MIDI_SONGS = [
+  {
+    id: 'local-kikujiro-summer-full',
+    url: './midi/kikujiro-summer-full.mid',
+    fileName: 'kikujiro-summer-full.mid',
+    title: '키쿠지로의 여름 — Summer (풀 버전)',
+    subtitle: 'Joe Hisaishi · Ichigo’s Sheet Music (illinattta)',
+  },
+  {
+    id: 'local-kikujiro-summer',
+    url: './midi/kikujiro-summer.mid',
+    fileName: 'kikujiro-summer.mid',
+    title: '키쿠지로의 여름 — Summer',
+    subtitle: 'Joe Hisaishi · BitMidi / pierules321',
+  },
+] as const;
+
 export function App() {
   const sampleSongs = useMemo(() => createSampleSongs(), []);
   const [library, setLibrary] = useState<ParsedMidiSong[]>(sampleSongs);
@@ -346,6 +363,42 @@ export function App() {
     setCompletedDurationSec(0);
     setUploadError(null);
   };
+
+  // Load bundled local MIDI files (e.g., Kikujiro - Summer) into the library
+  useEffect(() => {
+    let cancelled = false;
+    async function loadBundledSongs() {
+      const results: ParsedMidiSong[] = [];
+      for (const item of BUNDLED_MIDI_SONGS) {
+        try {
+          const res = await fetch(item.url);
+          if (!res.ok) continue;
+          const buffer = await res.arrayBuffer();
+          const parsed = parseMidiArrayBuffer(buffer, item.fileName, {
+            id: item.id,
+            title: item.title,
+            subtitle: item.subtitle,
+            source: 'sample',
+          });
+          if (parsed.notes.length > 0) {
+            results.push(parsed);
+          }
+        } catch {
+          // Ignore missing optional bundled MIDI files
+        }
+      }
+      if (cancelled || results.length === 0) return;
+      setLibrary((prev) => {
+        const existingIds = new Set(prev.map((s) => s.id));
+        const additions = results.filter((s) => !existingIds.has(s.id));
+        return additions.length > 0 ? [...additions, ...prev] : prev;
+      });
+    }
+    void loadBundledSongs();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Load uploaded MIDI file
   const handleMidiFile = async (file: File) => {
