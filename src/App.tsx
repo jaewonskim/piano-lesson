@@ -78,6 +78,20 @@ const BUNDLED_MIDI_SONGS = [
     subtitle: 'Joe Hisaishi · BitMidi / pierules321',
   },
   {
+    id: 'local-howls-merry-go-round-easy',
+    url: './midi/howls-merry-go-round-easy.mid',
+    fileName: 'howls-merry-go-round-easy.mid',
+    title: '하울의 움직이는 성 — 인생의 회전목마 (Easy 단선율)',
+    subtitle: 'Joe Hisaishi · Ichigo’s Sheet Music (1트랙 278음, 98 BPM)',
+  },
+  {
+    id: 'local-howls-merry-go-round-piano',
+    url: './midi/howls-merry-go-round-piano.mid',
+    fileName: 'howls-merry-go-round-piano.mid',
+    title: '하울의 움직이는 성 — 인생의 회전목마 (Piano)',
+    subtitle: 'Joe Hisaishi · Piano Stories (2트랙 2,488음)',
+  },
+  {
     id: 'local-zelda-song-of-storms-easy',
     url: './midi/zelda-song-of-storms.mid',
     fileName: 'zelda-song-of-storms.mid',
