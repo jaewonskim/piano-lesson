@@ -77,6 +77,41 @@ const BUNDLED_MIDI_SONGS = [
     title: '키쿠지로의 여름 — Summer',
     subtitle: 'Joe Hisaishi · BitMidi / pierules321',
   },
+  {
+    id: 'local-zelda-song-of-storms-easy',
+    url: './midi/zelda-song-of-storms.mid',
+    fileName: 'zelda-song-of-storms.mid',
+    title: '젤다의 전설 — 폭풍의 노래 (Easy 단선율)',
+    subtitle: 'Ocarina of Time · BitMidi (1트랙 125음)',
+  },
+  {
+    id: 'local-zelda-song-of-storms-full',
+    url: './midi/zelda-song-of-storms-full.mid',
+    fileName: 'zelda-song-of-storms-full.mid',
+    title: '젤다의 전설 — 폭풍의 노래 (Song of Storms)',
+    subtitle: 'Ocarina of Time · BitMidi (2트랙 844음)',
+  },
+  {
+    id: 'local-zelda-sarias-song',
+    url: './midi/zelda-sarias-song.mid',
+    fileName: 'zelda-sarias-song.mid',
+    title: '젤다의 전설 — 사리아의 노래 (Saria’s Song)',
+    subtitle: 'Ocarina of Time · BitMidi (2트랙 1,404음)',
+  },
+  {
+    id: 'local-zelda-lullaby',
+    url: './midi/zelda-lullaby.mid',
+    fileName: 'zelda-lullaby.mid',
+    title: '젤다의 전설 — 젤다의 자장가 (Zelda’s Lullaby)',
+    subtitle: 'Ocarina of Time · BitMidi (3트랙 178음)',
+  },
+  {
+    id: 'local-zelda-gerudo-valley',
+    url: './midi/zelda-gerudo-valley.mid',
+    fileName: 'zelda-gerudo-valley.mid',
+    title: '젤다의 전설 — 게루도 계곡 (Gerudo Valley)',
+    subtitle: 'Ocarina of Time · BitMidi (9트랙 5,616음)',
+  },
 ] as const;
 
 export function App() {

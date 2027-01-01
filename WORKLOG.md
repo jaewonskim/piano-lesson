@@ -35,9 +35,14 @@
 - `Kikujiro - Summer (full version - illinattta).pdf` (`145,062 bytes`, `%PDF`, SHA-256 앞자리 `EB5AB3854A81`) — Ichigo's Sheet Music
 
 ### 앱 번들 (`public/midi/`)
-- `public/midi/kikujiro-summer-easy.mid`
-- `public/midi/kikujiro-summer-full.mid`
-- `public/midi/kikujiro-summer.mid`
+- `public/midi/kikujiro-summer-easy.mid` (`4,100 bytes`) — 키쿠지로의 여름 Easy
+- `public/midi/kikujiro-summer-full.mid` (`13,828 bytes`) — 키쿠지로의 여름 풀 버전
+- `public/midi/kikujiro-summer.mid` (`9,482 bytes`) — 키쿠지로의 여름 일반
+- `public/midi/zelda-song-of-storms.mid` (`1,208 bytes`, 1트랙 125음) — 폭풍의 노래 Easy 단선율 (BitMidi `#112983`)
+- `public/midi/zelda-song-of-storms-full.mid` (`7,627 bytes`, 2트랙 844음) — 폭풍의 노래 풀 버전 (BitMidi `#101406`)
+- `public/midi/zelda-sarias-song.mid` (`12,353 bytes`, 2트랙 1,404음) — 사리아의 노래 (BitMidi `#112981`)
+- `public/midi/zelda-lullaby.mid` (`1,773 bytes`, 3트랙 178음) — 젤다의 자장가 (BitMidi `#112988`)
+- `public/midi/zelda-gerudo-valley.mid` (`49,359 bytes`, 9트랙 5,616음) — 게루도 계곡 (BitMidi `#112968`)
 
 > **참고**: 저장소가 Public인 경우 저작권이 있는 곡의 MIDI 파일이 외부에 공개되므로, 개인 연습용으로만 사용할 때는 저장소를 Private으로 전환하거나 `public/midi/` 대신 로컬에서 드래그 앤 드롭으로 열어 사용하는 것을 권장합니다.
 
@@ -91,7 +96,8 @@ node scripts/gen_easy_midi.mjs
 | `6f46e2a` | `myroot/piano-lesson` 기반 로컬 포팅, `Kikujiro - Summer` 일반/풀 버전 MIDI 번들 추가 (`src/App.tsx`, `public/midi/`) |
 | `eea6028` | `WORKLOG.md` 초기 작성 및 GitHub Pages 활성화/배포 (`build_type: workflow`, run `53110380432` 성공) |
 | `3d7e80d` | 스캔 악보 2장(리코더쌤 편곡) 변환 → `Kikujiro - Summer (Easy).mid` 추가 및 `WORKLOG.md` 갱신 |
-| _(이번 커밋)_ | `scripts/gen_easy_midi.mjs` 저장소 편입(재생성 가능화) 및 변경 이력/인계 가이드 보강 |
+| `9cc8399` | `scripts/gen_easy_midi.mjs` 저장소 편입(재생성 가능화) 및 변경 이력/인계 가이드 보강 |
+| _(이번 커밋)_ | 젤다의 전설 Ocarina of Time MIDI 5곡 추가 (폭풍의 노래 Easy/풀, 사리아의 노래, 젤다의 자장가, 게루도 계곡) |
 
 ---
 
