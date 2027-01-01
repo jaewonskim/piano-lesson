@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Clock, FileMusic, Music2, Search, Upload, X } from 'lucide-react';
-import type { ParsedMidiSong } from '../types/music';
+import { Check, Clock, FileMusic, Loader2, Music2, Search, Upload, X } from 'lucide-react';
 import { formatDurationTime } from '../lib/noteUtils';
 import {
   difficultyClassName,
@@ -8,15 +7,27 @@ import {
   type SongDifficulty,
 } from '../lib/songMeta';
 
+export interface SongLibraryItem {
+  id: string;
+  title: string;
+  subtitle?: string;
+  source: 'sample' | 'upload';
+  bpm: number;
+  noteCount: number;
+  trackCount: number;
+  duration: number;
+}
+
 export interface SongGroupBucket {
   label: string;
-  songs: ParsedMidiSong[];
+  songs: SongLibraryItem[];
 }
 
 interface SongLibraryModalProps {
   groups: SongGroupBucket[];
   activeSongId: string;
-  onSelectSong: (song: ParsedMidiSong) => void;
+  loadingSongId: string | null;
+  onSelectSongId: (songId: string) => void;
   onOpenUpload: () => void;
   onClose: () => void;
 }
@@ -32,7 +43,8 @@ const DIFFICULTY_FILTERS: readonly ('전체' | SongDifficulty)[] = [
 export function SongLibraryModal({
   groups,
   activeSongId,
-  onSelectSong,
+  loadingSongId,
+  onSelectSongId,
   onOpenUpload,
   onClose,
 }: SongLibraryModalProps) {
@@ -230,18 +242,16 @@ export function SongLibraryModal({
                 <div className="library-grid">
                   {group.songs.map((song) => {
                     const isActive = song.id === activeSongId;
+                    const isLoading = song.id === loadingSongId;
                     const { difficulty, cleanTitle } = parseSongDisplayMeta(song);
-                    const trackCount = song.tracks.filter((t) => t.noteCount > 0).length;
 
                     return (
                       <button
                         key={song.id}
                         type="button"
                         className={`song-card ${isActive ? 'is-active' : ''}`}
-                        onClick={() => {
-                          onSelectSong(song);
-                          onClose();
-                        }}
+                        disabled={isLoading}
+                        onClick={() => onSelectSongId(song.id)}
                       >
                         <div className="song-card-top">
                           <span
@@ -253,11 +263,18 @@ export function SongLibraryModal({
                           >
                             {song.source === 'upload' ? '업로드' : difficulty ?? '기본'}
                           </span>
-                          {isActive && (
+                          {isLoading ? (
                             <span className="song-card-active-tag">
-                              <Check size={12} />
-                              연습 중
+                              <Loader2 size={12} className="spin" />
+                              불러오는 중...
                             </span>
+                          ) : (
+                            isActive && (
+                              <span className="song-card-active-tag">
+                                <Check size={12} />
+                                연습 중
+                              </span>
+                            )
                           )}
                         </div>
 
@@ -270,9 +287,9 @@ export function SongLibraryModal({
                         <div className="song-card-meta">
                           <span>♩ {Math.round(song.bpm)}</span>
                           <span>·</span>
-                          <span>{song.notes.length.toLocaleString()}음</span>
+                          <span>{song.noteCount.toLocaleString()}음</span>
                           <span>·</span>
-                          <span>{trackCount}트랙</span>
+                          <span>{song.trackCount}트랙</span>
                           <span>·</span>
                           <span className="song-card-dur">
                             <Clock size={11} />

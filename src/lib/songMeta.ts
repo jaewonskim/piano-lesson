@@ -1,8 +1,6 @@
-import type { ParsedMidiSong } from '../types/music';
-
 export type SongDifficulty = '입문' | '초급' | '중급' | '고급';
 
-export function parseSongDisplayMeta(song: ParsedMidiSong): {
+export function parseSongDisplayMeta(song: { title: string; subtitle?: string }): {
   difficulty: SongDifficulty | null;
   cleanTitle: string;
 } {

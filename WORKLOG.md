@@ -98,12 +98,12 @@
 
 ## 4. 코드 변경 사항
 
-### `src/App.tsx` · `src/components/SongLibraryModal.tsx` · `src/lib/songMeta.ts`
-- `BUNDLED_MIDI_SONGS` 상수 추가 (총 **36곡** 자동 등록, 그룹별 정리 및 `[입문]/[초급]/[중급]/[고급]` 난이도 정렬)
+### `src/App.tsx` · `src/lib/bundledCatalog.ts` · `src/components/SongLibraryModal.tsx` · `src/lib/songMeta.ts`
+- `src/lib/bundledCatalog.ts`에 `BUNDLED_MIDI_SONGS` 카탈로그(총 **36곡**, BPM·음표 수·트랙 수·길이 메타데이터 포함) 분리 — 초기 렌더링 즉시 전체 40곡 표시(0ms)
+- **온디맨드 지연 로딩 + 캐시**: 초기 마운트 시 36곡을 순차 `fetch`하던 지연 제거 → 곡 클릭 시 해당 MIDI 1개만 즉시 `fetch`·파싱 후 메모리 캐시
 - 곡 선택 UI를 `<select>` 드롭다운에서 **연습 곡 라이브러리 모달(`SongLibraryModal`)**로 개편:
   - 그룹 탭(`전체 / 키쿠지로의 여름 / 지브리 OST / 젤다의 전설 / 슈퍼 마리오 / 뉴에이지 · 피아노 / 기본 샘플 / 업로드한 곡`)
   - 난이도 필터(`입문 / 초급 / 중급 / 고급`) + 실시간 곡명 검색 + 다열 카드 그리드(BPM·음표 수·트랙 수·연주 시간 표시)
-- 마운트 시 `useEffect`에서 `fetch` + `parseMidiArrayBuffer`로 위 MIDI 파일들을 파싱해 곡 목록(`library`) 맨 앞에 자동 등록 (중복 등록 방지)
 - `vite.config.ts`에 `base: './'`가 설정되어 있어 로컬 개발 서버와 GitHub Pages 하위 경로(`/piano-lesson/`) 모두 정상 동작
 
 ### 난이도 선정 기준 (4단계 MIDI 실측 기준)
@@ -175,7 +175,8 @@ node scripts/ust_to_midi.mjs --input "<파일.ust>" --output "public/midi/<출�
 | `644696d` | `Platform dependent initialization failed` 자동 복구 감지 추가 — 케이블 분리 시 자동으로 `장치 대기 중` 진입 후 재연결 자동 인식 |
 | `9f40be3` | 그룹명 `젤다의 전설 OoT` → `젤다의 전설`로 정리 |
 | `fc8d742` | 지브리 OST 9곡 추가 (라퓨타 너를 태우고 Easy/Piano, 토토로 산책/바람이 지나가는 길, 나우시카 레퀴엠, 치히로 6번째 역, 모노노케 히메/아시타카와 산, 붉은 돼지 돌아갈 수 없는 날들) — 총 36곡 |
-| _(이번 커밋)_ | 전 곡 난이도 재점검(빠른 음표·낮은음자리표·C4 보표 교차·옥타브 도약 반영) — 5곡 상향 조정 (마리오 지하·지상, Summer Easy, 언제나 몇 번이라도 Easy, Flower Dance Easy) |
+| `d1f6713` | 전 곡 난이도 재점검(빠른 음표·낮은음자리표·C4 보표 교차·옥타브 도약 반영) — 5곡 상향 조정 |
+| _(이번 커밋)_ | 초기 곡 로딩 딜레이 제거 — `src/lib/bundledCatalog.ts` 정적 카탈로그 분리 및 클릭 시 온디맨드 지연 로딩·캐시 적용 |
 
 ---
 

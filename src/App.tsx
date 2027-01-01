@@ -34,7 +34,12 @@ import { GrandStaffScore } from './components/GrandStaffScore';
 import { VirtualPiano } from './components/VirtualPiano';
 import { MidiConnectionModal } from './components/MidiConnectionModal';
 import { TrackSettingsModal } from './components/TrackSettingsModal';
-import { SongLibraryModal } from './components/SongLibraryModal';
+import { SongLibraryModal, type SongLibraryItem } from './components/SongLibraryModal';
+import {
+  BUNDLED_MIDI_SONGS,
+  BUNDLED_SONG_BY_ID,
+  SONG_GROUP_ORDER,
+} from './lib/bundledCatalog';
 import { difficultyClassName, parseSongDisplayMeta } from './lib/songMeta';
 
 const PC_KEYBOARD_TO_MIDI: Record<string, number> = {
@@ -58,316 +63,6 @@ const PRACTICE_MODES: { value: PracticeMode; label: string }[] = [
   { value: 'right', label: '오른손' },
   { value: 'left', label: '왼손' },
 ];
-
-const SONG_GROUP_ORDER = [
-  '키쿠지로의 여름',
-  '지브리 OST',
-  '젤다의 전설',
-  '슈퍼 마리오',
-  '뉴에이지 · 피아노',
-  '기본 샘플',
-  '업로드한 곡',
-] as const;
-
-const BUNDLED_MIDI_SONGS = [
-  // 키쿠지로의 여름 (3곡)
-  {
-    id: 'local-kikujiro-summer-easy',
-    group: '키쿠지로의 여름',
-    url: './midi/kikujiro-summer-easy.mid',
-    fileName: 'kikujiro-summer-easy.mid',
-    title: '[초급] Summer (Easy 단선율)',
-    subtitle: '단선율 · 흰건반 99% · 16분음표 아르페지오(빠른 음 70%) · 96 BPM',
-  },
-  {
-    id: 'local-kikujiro-summer',
-    group: '키쿠지로의 여름',
-    url: './midi/kikujiro-summer.mid',
-    fileName: 'kikujiro-summer.mid',
-    title: '[고급] Summer',
-    subtitle: '양손 화음(최대 6음) · 1,135음 · 100 BPM (BitMidi)',
-  },
-  {
-    id: 'local-kikujiro-summer-full',
-    group: '키쿠지로의 여름',
-    url: './midi/kikujiro-summer-full.mid',
-    fileName: 'kikujiro-summer-full.mid',
-    title: '[고급] Summer (풀 버전)',
-    subtitle: '양손 2트랙(최대 5음) · 검은건반 28% · 1,912음 (Ichigo’s)',
-  },
-  // 지브리 OST (15곡)
-  {
-    id: 'local-laputa-carrying-you-easy',
-    group: '지브리 OST',
-    url: './midi/laputa-carrying-you-easy.mid',
-    fileName: 'laputa-carrying-you-easy.mid',
-    title: '[입문] 천공의 성 라퓨타 — 너를 태우고 (A단조 Easy 단선율)',
-    subtitle: '단선율 · 화음 0% · 흰건반 96%(검은건반 4%) · 159음 · 96 BPM',
-  },
-  {
-    id: 'local-spirited-away-inochi-easy',
-    group: '지브리 OST',
-    url: './midi/spirited-away-inochi-easy.mid',
-    fileName: 'spirited-away-inochi-easy.mid',
-    title: '[입문] 센과 치히로 — 생명의 이름 (Easy 단선율)',
-    subtitle: '단선율 · 화음 0% · 검은건반 8% · 느림 90 BPM',
-  },
-  {
-    id: 'local-spirited-away-itsumo-easy',
-    group: '지브리 OST',
-    url: './midi/spirited-away-itsumo-easy.mid',
-    fileName: 'spirited-away-itsumo-easy.mid',
-    title: '[초급] 센과 치히로 — 언제나 몇 번이라도 (Easy 단선율)',
-    subtitle: '단선율 · 좁은 음역(14반음) · 빠른 16분음표 59% · 120 BPM',
-  },
-  {
-    id: 'local-howls-merry-go-round-easy',
-    group: '지브리 OST',
-    url: './midi/howls-merry-go-round-easy.mid',
-    fileName: 'howls-merry-go-round-easy.mid',
-    title: '[초급] 하울의 움직이는 성 — 인생의 회전목마 (Easy 단선율)',
-    subtitle: '단선율 · Bb장조(검은건반 22%) · 278음 · 98 BPM',
-  },
-  {
-    id: 'local-totoro-sanpo-easy',
-    group: '지브리 OST',
-    url: './midi/totoro-sanpo-easy.mid',
-    fileName: 'totoro-sanpo-easy.mid',
-    title: '[초급] 이웃집 토토로 — 산책 (Easy 단선율)',
-    subtitle: '단선율 · 화음 0% · Bb장조(검은건반 36%) · 310음 · 120 BPM',
-  },
-  {
-    id: 'local-kiki-ocean-view-easy',
-    group: '지브리 OST',
-    url: './midi/kiki-ocean-view-easy.mid',
-    fileName: 'kiki-ocean-view-easy.mid',
-    title: '[초급] 마녀 배달부 키키 — 바다가 보이는 마을 (Easy 단선율)',
-    subtitle: '단선율 · G장조(검은건반 17%) · 689음 · 98 BPM',
-  },
-  {
-    id: 'local-laputa-carrying-you-piano',
-    group: '지브리 OST',
-    url: './midi/laputa-carrying-you-piano.mid',
-    fileName: 'laputa-carrying-you-piano.mid',
-    title: '[중급] 천공의 성 라퓨타 — 너를 태우고 (Piano)',
-    subtitle: '양손 2트랙(동시 33%, 최대 4음) · C단조 · 356음 · 96 BPM',
-  },
-  {
-    id: 'local-nausicaa-requiem',
-    group: '지브리 OST',
-    url: './midi/nausicaa-requiem.mid',
-    fileName: 'nausicaa-requiem.mid',
-    title: '[중급] 바람계곡의 나우시카 — 나우시카 레퀴엠 (Piano)',
-    subtitle: '양손 화음(검은건반 8%, 32반음) · 543음 · 102 BPM',
-  },
-  {
-    id: 'local-spirited-away-sixth-station',
-    group: '지브리 OST',
-    url: './midi/spirited-away-sixth-station.mid',
-    fileName: 'spirited-away-sixth-station.mid',
-    title: '[중급] 센과 치히로 — 6번째 역 (The Sixth Station)',
-    subtitle: '서정적 양손 피아노(최대 5음) · 느림 75 BPM · 599음',
-  },
-  {
-    id: 'local-mononoke-hime',
-    group: '지브리 OST',
-    url: './midi/mononoke-hime.mid',
-    fileName: 'mononoke-hime.mid',
-    title: '[중급] 모노노케 히메 — 모노노케 히메 (Piano)',
-    subtitle: '양손 2트랙(검은건반 3%, 동시 31%) · 745음 · 96 BPM',
-  },
-  {
-    id: 'local-totoro-kaze-no-toori-michi',
-    group: '지브리 OST',
-    url: './midi/totoro-kaze-no-toori-michi.mid',
-    fileName: 'totoro-kaze-no-toori-michi.mid',
-    title: '[중급] 이웃집 토토로 — 바람이 지나가는 길 (Piano)',
-    subtitle: '양손 아르페지오(검은건반 3%, 최대 4음) · 763음 · 96 BPM',
-  },
-  {
-    id: 'local-mononoke-ashitaka-and-san',
-    group: '지브리 OST',
-    url: './midi/mononoke-ashitaka-and-san.mid',
-    fileName: 'mononoke-ashitaka-and-san.mid',
-    title: '[고급] 모노노케 히메 — 아시타카와 산 (C장조 Piano)',
-    subtitle: '흰건반 위주(검은건반 3%) · 최대 6음 화음 · 826음 · 76 BPM',
-  },
-  {
-    id: 'local-totoro-main-easy',
-    group: '지브리 OST',
-    url: './midi/totoro-main-easy.mid',
-    fileName: 'totoro-main-easy.mid',
-    title: '[고급] 이웃집 토토로 — 메인 테마 (C장조 피아노)',
-    subtitle: '양손 화음(최대 6음) · 넓은 음역(70반음) · 1,409음',
-  },
-  {
-    id: 'local-porco-rosso-bygone-days',
-    group: '지브리 OST',
-    url: './midi/porco-rosso-bygone-days.mid',
-    fileName: 'porco-rosso-bygone-days.mid',
-    title: '[고급] 붉은 돼지 — 돌아갈 수 없는 날들 (The Bygone Days)',
-    subtitle: '콘서트 양손 대곡(최대 7음) · 1,769음 · 72 BPM',
-  },
-  {
-    id: 'local-howls-merry-go-round-piano',
-    group: '지브리 OST',
-    url: './midi/howls-merry-go-round-piano.mid',
-    fileName: 'howls-merry-go-round-piano.mid',
-    title: '[고급] 하울의 움직이는 성 — 인생의 회전목마 (Piano)',
-    subtitle: '양손 대곡(최대 8음) · 2,488음 · 136 BPM (Piano Stories)',
-  },
-  // 젤다의 전설 (8곡)
-  {
-    id: 'local-zelda-song-of-time',
-    group: '젤다의 전설',
-    url: './midi/zelda-song-of-time.mid',
-    fileName: 'zelda-song-of-time.mid',
-    title: '[입문] 시간의 노래 (단선율)',
-    subtitle: '단선율 · 화음 0% · 검은건반 0% · 17음 · 62 BPM',
-  },
-  {
-    id: 'local-zelda-nocturne-of-shadow',
-    group: '젤다의 전설',
-    url: './midi/zelda-nocturne-of-shadow.mid',
-    fileName: 'zelda-nocturne-of-shadow.mid',
-    title: '[초급] 어둠의 녹턴 (Nocturne of Shadow)',
-    subtitle: '짧은 옥타브 2음 연주(27스텝) · 검은건반 24% · 88 BPM',
-  },
-  {
-    id: 'local-zelda-lullaby',
-    group: '젤다의 전설',
-    url: './midi/zelda-lullaby.mid',
-    fileName: 'zelda-lullaby.mid',
-    title: '[초급] 젤다의 자장가 (Zelda’s Lullaby)',
-    subtitle: '양손 2트랙(동시 25%) · 검은건반 4% · 96 BPM',
-  },
-  {
-    id: 'local-zelda-minuet-of-forest',
-    group: '젤다의 전설',
-    url: './midi/zelda-minuet-of-forest.mid',
-    fileName: 'zelda-minuet-of-forest.mid',
-    title: '[중급] 숲의 미뉴에트 (Minuet of Forest)',
-    subtitle: '짧지만 3~5음 화음 · 4옥타브 음역 · 34스텝 · 100 BPM',
-  },
-  {
-    id: 'local-zelda-song-of-storms-easy',
-    group: '젤다의 전설',
-    url: './midi/zelda-song-of-storms.mid',
-    fileName: 'zelda-song-of-storms.mid',
-    title: '[중급] 폭풍의 노래 (Short)',
-    subtitle: '3박자 양손 화음(동시 70%, 최대 3음) · 69스텝 · 180 BPM',
-  },
-  {
-    id: 'local-zelda-song-of-storms-full',
-    group: '젤다의 전설',
-    url: './midi/zelda-song-of-storms-full.mid',
-    fileName: 'zelda-song-of-storms-full.mid',
-    title: '[고급] 폭풍의 노래 (풀 버전)',
-    subtitle: '빠른 3~4음 밀집 화음(57%) · 60반음 음역 · 180 BPM',
-  },
-  {
-    id: 'local-zelda-sarias-song',
-    group: '젤다의 전설',
-    url: './midi/zelda-sarias-song.mid',
-    fileName: 'zelda-sarias-song.mid',
-    title: '[고급] 사리아의 노래 (Saria’s Song)',
-    subtitle: '빠른 양손 화음(동시 93%, 최대 5음) · 1,404음 · 280 BPM',
-  },
-  {
-    id: 'local-zelda-gerudo-valley',
-    group: '젤다의 전설',
-    url: './midi/zelda-gerudo-valley.mid',
-    fileName: 'zelda-gerudo-valley.mid',
-    title: '[고급] 게루도 계곡 (Gerudo Valley)',
-    subtitle: '다트랙 밀집 화음(최대 8음) · 검은건반 49% · 5,616음',
-  },
-  // 슈퍼 마리오 (8곡)
-  {
-    id: 'local-mario-overworld',
-    group: '슈퍼 마리오',
-    url: './midi/mario-overworld.mid',
-    fileName: 'mario-overworld.mid',
-    title: '[초급] 지상 테마 (Overworld 단선율)',
-    subtitle: '단선율 · 검은건반 7% · 보표 교차(C4) 26% · 208음',
-  },
-  {
-    id: 'local-mario-main-easy',
-    group: '슈퍼 마리오',
-    url: './midi/mario-main-easy.mid',
-    fileName: 'mario-main-easy.mid',
-    title: '[초급] 메인 테마 (단음 반주)',
-    subtitle: '흰건반 100% · 양손 2트랙(동시 24%) · 112 BPM',
-  },
-  {
-    id: 'local-mario-underground',
-    group: '슈퍼 마리오',
-    url: './midi/mario-underground.mid',
-    fileName: 'mario-underground.mid',
-    title: '[중급] 지하 테마 (Underground)',
-    subtitle: '낮은음자리표 96% · 옥타브 도약 52% · 검은건반 42% · 고속 반음계',
-  },
-  {
-    id: 'local-mario-main-lh-easy',
-    group: '슈퍼 마리오',
-    url: './midi/mario-main-lh-easy.mid',
-    fileName: 'mario-main-lh-easy.mid',
-    title: '[중급] 메인 테마 (왼손 코드)',
-    subtitle: '흰건반 100% · 왼손 3음 화음(25%) · 112 BPM',
-  },
-  {
-    id: 'local-mario-starman',
-    group: '슈퍼 마리오',
-    url: './midi/mario-starman.mid',
-    fileName: 'mario-starman.mid',
-    title: '[중급] 스타맨 (Starman)',
-    subtitle: '짧지만 빠른 2~3음 연타(동시 91%) · 22스텝 · 140 BPM',
-  },
-  {
-    id: 'local-mario64-title-easy',
-    group: '슈퍼 마리오',
-    url: './midi/mario64-title-easy.mid',
-    fileName: 'mario64-title-easy.mid',
-    title: '[중급] 마리오 64 — 타이틀 (Piano)',
-    subtitle: '양손 동시 연주(66%) · 4옥타브 음역 · 175 BPM',
-  },
-  {
-    id: 'local-mario-underwater',
-    group: '슈퍼 마리오',
-    url: './midi/mario-underwater.mid',
-    fileName: 'mario-underwater.mid',
-    title: '[중급] 수중 테마 (Underwater)',
-    subtitle: '양손 3음 왈츠 화음(29%) · 빠른 220 BPM · 390음',
-  },
-  {
-    id: 'local-mario64-dire-dire-docks',
-    group: '슈퍼 마리오',
-    url: './midi/mario64-dire-dire-docks.mid',
-    fileName: 'mario64-dire-dire-docks.mid',
-    title: '[중급] 마리오 64 — Dire, Dire Docks',
-    subtitle: '긴 아르페지오·양손 연주(598스텝) · 788음 · 136 BPM',
-  },
-  // 뉴에이지 · 피아노 (2곡)
-  {
-    id: 'local-flower-dance-easy',
-    group: '뉴에이지 · 피아노',
-    url: './midi/flower-dance-easy.mid',
-    fileName: 'flower-dance-easy.mid',
-    title: '[중급] DJ Okawari — Flower Dance (C장조 Easy 단선율)',
-    subtitle: '단선율 · 흰건반 98% · 빠른 16분음표 79% · 3옥타브+(1,241음)',
-  },
-  {
-    id: 'local-flower-dance-piano',
-    group: '뉴에이지 · 피아노',
-    url: './midi/flower-dance-piano.mid',
-    fileName: 'flower-dance-piano.mid',
-    title: '[고급] DJ Okawari — Flower Dance (원곡 Piano, B장조)',
-    subtitle: '양손 2트랙(최대 5음) · 검은건반 75% · 2,392음 · 80→101 BPM',
-  },
-] as const;
-
-const BUNDLED_SONG_GROUP_MAP = new Map<string, string>(
-  BUNDLED_MIDI_SONGS.map((s) => [s.id, s.group]),
-);
 
 export function App() {
   const sampleSongs = useMemo(() => createSampleSongs(), []);
@@ -398,6 +93,7 @@ export function App() {
 
   const [isPreviewing, setIsPreviewing] = useState(false);
   const [showSongModal, setShowSongModal] = useState(false);
+  const [loadingSongId, setLoadingSongId] = useState<string | null>(null);
   const [showMidiModal, setShowMidiModal] = useState(false);
   const [showTrackModal, setShowTrackModal] = useState(false);
   const [isDraggingFile, setIsDraggingFile] = useState(false);
@@ -407,6 +103,7 @@ export function App() {
   const wrongTimerRef = useRef<number | null>(null);
   const advanceTimerRef = useRef<number | null>(null);
   const pcPressedRef = useRef<Set<string>>(new Set());
+  const pendingSongIdRef = useRef<string | null>(null);
 
   const activeSong = useMemo(
     () => library.find((s) => s.id === selectedSongId) ?? library[0],
@@ -415,21 +112,66 @@ export function App() {
 
   const activeSongMeta = useMemo(() => parseSongDisplayMeta(activeSong), [activeSong]);
 
-  const groupedLibrary = useMemo(() => {
-    const buckets = new Map<string, ParsedMidiSong[]>();
-    for (const song of library) {
-      const group =
-        BUNDLED_SONG_GROUP_MAP.get(song.id) ??
-        (song.source === 'upload' ? '업로드한 곡' : '기본 샘플');
+  // Build full catalog synchronously (0ms initial delay — bundled MIDIs load on-demand when clicked)
+  const groupedCatalog = useMemo(() => {
+    const buckets = new Map<string, SongLibraryItem[]>();
+    const pushItem = (group: string, item: SongLibraryItem) => {
       const list = buckets.get(group);
-      if (list) list.push(song);
-      else buckets.set(group, [song]);
+      if (list) list.push(item);
+      else buckets.set(group, [item]);
+    };
+
+    for (const song of BUNDLED_MIDI_SONGS) {
+      pushItem(song.group, {
+        id: song.id,
+        title: song.title,
+        subtitle: song.subtitle,
+        source: 'sample',
+        bpm: song.bpm,
+        noteCount: song.noteCount,
+        trackCount: song.trackCount,
+        duration: song.duration,
+      });
     }
+
+    for (const song of sampleSongs) {
+      pushItem('기본 샘플', {
+        id: song.id,
+        title: song.title,
+        subtitle: song.subtitle,
+        source: 'sample',
+        bpm: song.bpm,
+        noteCount: song.notes.length,
+        trackCount: song.tracks.filter((t) => t.noteCount > 0).length,
+        duration: song.duration,
+      });
+    }
+
+    for (const song of library) {
+      if (song.source === 'upload') {
+        pushItem('업로드한 곡', {
+          id: song.id,
+          title: song.title,
+          subtitle: song.subtitle,
+          source: 'upload',
+          bpm: song.bpm,
+          noteCount: song.notes.length,
+          trackCount: song.tracks.filter((t) => t.noteCount > 0).length,
+          duration: song.duration,
+        });
+      }
+    }
+
     return SONG_GROUP_ORDER.map((label) => ({
       label,
       songs: buckets.get(label) ?? [],
     })).filter((g) => g.songs.length > 0);
-  }, [library]);
+  }, [library, sampleSongs]);
+
+  const totalCatalogCount = useMemo(
+    () => groupedCatalog.reduce((sum, g) => sum + g.songs.length, 0),
+    [groupedCatalog],
+  );
 
   const lesson = useMemo(
     () => buildLesson(activeSong, trackRoles, practiceMode),
@@ -682,41 +424,58 @@ export function App() {
     setUploadError(null);
   };
 
-  // Load bundled local MIDI files (e.g., Kikujiro - Summer) into the library
-  useEffect(() => {
-    let cancelled = false;
-    async function loadBundledSongs() {
-      const results: ParsedMidiSong[] = [];
-      for (const item of BUNDLED_MIDI_SONGS) {
-        try {
-          const res = await fetch(item.url);
-          if (!res.ok) continue;
-          const buffer = await res.arrayBuffer();
-          const parsed = parseMidiArrayBuffer(buffer, item.fileName, {
-            id: item.id,
-            title: item.title,
-            subtitle: item.subtitle,
-            source: 'sample',
-          });
-          if (parsed.notes.length > 0) {
-            results.push(parsed);
-          }
-        } catch {
-          // Ignore missing optional bundled MIDI files
-        }
-      }
-      if (cancelled || results.length === 0) return;
-      setLibrary((prev) => {
-        const existingIds = new Set(prev.map((s) => s.id));
-        const additions = results.filter((s) => !existingIds.has(s.id));
-        return additions.length > 0 ? [...additions, ...prev] : prev;
-      });
+  // On-demand lazy loader for bundled MIDI files (fetches only the clicked song and caches it)
+  const handleSelectSongById = async (songId: string) => {
+    const cached = library.find((s) => s.id === songId);
+    if (cached) {
+      pendingSongIdRef.current = null;
+      setLoadingSongId(null);
+      handleSelectSong(cached);
+      setShowSongModal(false);
+      return;
     }
-    void loadBundledSongs();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+
+    const descriptor = BUNDLED_SONG_BY_ID.get(songId);
+    if (!descriptor) return;
+
+    pendingSongIdRef.current = songId;
+    setLoadingSongId(songId);
+    setUploadError(null);
+
+    try {
+      const res = await fetch(descriptor.url);
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const buffer = await res.arrayBuffer();
+      const parsed = parseMidiArrayBuffer(buffer, descriptor.fileName, {
+        id: descriptor.id,
+        title: descriptor.title,
+        subtitle: descriptor.subtitle,
+        source: 'sample',
+      });
+      if (parsed.notes.length === 0) {
+        throw new Error('유효한 음표 데이터가 없습니다.');
+      }
+
+      setLibrary((prev) => (prev.some((s) => s.id === parsed.id) ? prev : [parsed, ...prev]));
+
+      if (pendingSongIdRef.current === songId) {
+        handleSelectSong(parsed);
+        setShowSongModal(false);
+      }
+    } catch (err) {
+      if (pendingSongIdRef.current === songId) {
+        const msg = err instanceof Error ? err.message : '알 수 없는 오류';
+        setUploadError(`곡을 불러오지 못했습니다. (${msg})`);
+      }
+    } finally {
+      if (pendingSongIdRef.current === songId) {
+        pendingSongIdRef.current = null;
+        setLoadingSongId(null);
+      }
+    }
+  };
 
   // Load uploaded MIDI file
   const handleMidiFile = async (file: File) => {
@@ -900,7 +659,7 @@ export function App() {
               </span>
             )}
             <span className="song-picker-title">{activeSongMeta.cleanTitle}</span>
-            <span className="song-picker-count">{library.length}곡</span>
+            <span className="song-picker-count">{totalCatalogCount}곡</span>
             <ChevronDown size={14} className="song-picker-chevron" />
           </button>
 
@@ -1281,9 +1040,10 @@ export function App() {
       {/* Modals */}
       {showSongModal && (
         <SongLibraryModal
-          groups={groupedLibrary}
+          groups={groupedCatalog}
           activeSongId={activeSong.id}
-          onSelectSong={handleSelectSong}
+          loadingSongId={loadingSongId}
+          onSelectSongId={(id) => void handleSelectSongById(id)}
           onOpenUpload={() => fileInputRef.current?.click()}
           onClose={() => setShowSongModal(false)}
         />
