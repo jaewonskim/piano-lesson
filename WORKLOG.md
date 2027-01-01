@@ -1,0 +1,85 @@
+# 작업 기록 (Work Log)
+
+> 최종 업데이트: 2027-01-01  
+> 저장소: https://github.com/jaewonskim/piano-lesson  
+> GitHub Pages: https://jaewonskim.github.io/piano-lesson/  
+> 원본(upstream): https://github.com/myroot/piano-lesson
+
+---
+
+## 1. 프로젝트 개요
+
+`myroot/piano-lesson`(React 19 + TypeScript + Vite + Web MIDI + VexFlow)을 가져와 로컬 및 GitHub Pages 환경에 맞춰 구성한 개인 피아노 MIDI 연습 앱입니다.
+
+- **핵심 기능**: MIDI 파일 업로드/드래그 앤 드롭, 큰보표 악보 렌더링, Web MIDI 디지털 키보드 입력 대기형(Wait-for-note) 연습, 손가락 번호(1~5) DP 자동 추천, PC 키보드(`A~K` / `W E T Y U`) 및 가상 건반 테스트
+- **보안 컨텍스트**: `http://localhost:5173/` 및 GitHub Pages(`https://`) 모두 Web MIDI API 지원
+
+---
+
+## 2. 참고 MIDI 사이트
+
+| 사이트 | 주소 | 특징 |
+| --- | --- | --- |
+| **BitMidi** | https://bitmidi.com | 가볍고 단순한 옛날 스타일 MIDI 아카이브 (게임 BGM, 90~00년대 곡 다수) |
+| **VGMusic** | https://www.vgmusic.com | 게임 OST 전문 (콘솔/아케이드 MIDI 다수) |
+| **Ichigo's Sheet Music** | https://ichigos.com | 애니/게임/영화 음악 PDF 악보 + MIDI 제공 |
+
+---
+
+## 3. 확보한 MIDI / 악보 파일
+
+### 워크스페이스 원본 (`E:\프로그램\MIDI연습\`)
+- `Kikujiro - Summer.mid` (`9,482 bytes`, `MThd`, Format 1, 2 Tracks, PPQN 256, SHA-256 앞자리 `2A4D58334C85`) — BitMidi (Ichigo's `pierules321` 버전과 동일 파일)
+- `Kikujiro - Summer (full version - illinattta).mid` (`13,828 bytes`, `MThd`, SHA-256 앞자리 `7368EC2F5413`) — Ichigo's Sheet Music
+- `Kikujiro - Summer (full version - illinattta).pdf` (`145,062 bytes`, `%PDF`, SHA-256 앞자리 `EB5AB3854A81`) — Ichigo's Sheet Music
+
+### 앱 번들 (`public/midi/`)
+- `public/midi/kikujiro-summer-full.mid`
+- `public/midi/kikujiro-summer.mid`
+
+> **참고**: 저장소가 Public인 경우 저작권이 있는 곡의 MIDI 파일이 외부에 공개되므로, 개인 연습용으로만 사용할 때는 저장소를 Private으로 전환하거나 `public/midi/` 대신 로컬에서 드래그 앤 드롭으로 열어 사용하는 것을 권장합니다.
+
+---
+
+## 4. 코드 변경 사항
+
+### `src/App.tsx`
+- `BUNDLED_MIDI_SONGS` 상수 추가:
+  - `키쿠지로의 여름 — Summer (풀 버전)` (`./midi/kikujiro-summer-full.mid`)
+  - `키쿠지로의 여름 — Summer` (`./midi/kikujiro-summer.mid`)
+- 마운트 시 `useEffect`에서 `fetch` + `parseMidiArrayBuffer`로 위 MIDI 파일들을 파싱해 곡 목록(`library`) 맨 앞에 자동 등록 (중복 등록 방지)
+- `vite.config.ts`에 `base: './'`가 설정되어 있어 로컬 개발 서버와 GitHub Pages 하위 경로(`/piano-lesson/`) 모두 정상 동작
+
+---
+
+## 5. 실행 / 빌드 / 배포 명령어
+
+```powershell
+# 의존성 설치
+npm install
+
+# 로컬 개발 서버 실행 (http://localhost:5173/)
+npm run dev
+
+# 타입 체크 & 프로덕션 빌드 (dist/)
+npm run build
+```
+
+### Git 원격 구성
+- `origin`: `https://github.com/jaewonskim/piano-lesson.git`
+- `upstream`: `https://github.com/myroot/piano-lesson.git`
+
+### GitHub Pages 배포
+- 워크플로 파일: `.github/workflows/deploy.yml`
+- `main` 브랜치 push 또는 `workflow_dispatch` 시 `dist/`를 빌드해 GitHub Pages(`build_type: workflow`)로 자동 배포
+- 배포 URL: `https://jaewonskim.github.io/piano-lesson/`
+
+---
+
+## 6. 이어서 작업할 아이디어 (TODO)
+
+- [ ] 앱 초기 실행 시 기본 선택 곡을 `키쿠지로의 여름 — Summer (풀 버전)`으로 자동 지정할지 결정
+- [ ] 재생 속도(템포 배율) 조절 및 구간 반복(A-B 루프) 기능 추가 검토
+- [ ] `The Rain` 등 키쿠지로의 여름 다른 수록곡 추가 (필요 시)
+- [ ] 원본 저장소(`upstream`) 업데이트 동기화 시 `git fetch upstream` 후 병합 검토
+- [ ] 저장소 공개 범위(Public/Private) 및 저작권 MIDI 포함 여부 최종 점검
