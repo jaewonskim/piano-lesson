@@ -40,6 +40,10 @@
 - `public/midi/kikujiro-summer.mid` (`9,482 bytes`) — 키쿠지로의 여름 일반
 - `public/midi/howls-merry-go-round-easy.mid` (`2,620 bytes`, 1트랙 278음, 98 BPM) — 하울의 움직이는 성 인생의 회전목마 Easy 단선율 (Ichigo's Sheet Music `#3372`)
 - `public/midi/howls-merry-go-round-piano.mid` (`16,507 bytes`, 2트랙 2,488음, 136 BPM) — 하울의 움직이는 성 인생의 회전목마 피아노 (Ichigo's Sheet Music `#3624`)
+- `public/midi/totoro-main-easy.mid` (`16,744 bytes`, 3트랙 1,409음, 120 BPM) — 이웃집 토토로 메인 테마 Easy C장조 (Ichigo's Sheet Music `#3319`)
+- `public/midi/spirited-away-itsumo-easy.mid` (`3,446 bytes`, 1트랙 511음, 120 BPM) — 센과 치히로의 행방불명 언제나 몇 번이라도 Easy 단선율 (Ichigo's Sheet Music `#2297`)
+- `public/midi/spirited-away-inochi-easy.mid` (`3,545 bytes`, 1트랙 379음, 90 BPM) — 센과 치히로의 행방불명 생명의 이름 Easy 단선율 (Ichigo's Sheet Music `#4627`)
+- `public/midi/kiki-ocean-view-easy.mid` (`7,168 bytes`, 1트랙 689음, 98 BPM) — 마녀 배달부 키키 바다가 보이는 마을 Easy 단선율 (Ichigo's Sheet Music `#4071`)
 - `public/midi/zelda-song-of-storms.mid` (`1,208 bytes`, 1트랙 125음) — 폭풍의 노래 Easy 단선율 (BitMidi `#112983`)
 - `public/midi/zelda-song-of-storms-full.mid` (`7,627 bytes`, 2트랙 844음) — 폭풍의 노래 풀 버전 (BitMidi `#101406`)
 - `public/midi/zelda-sarias-song.mid` (`12,353 bytes`, 2트랙 1,404음) — 사리아의 노래 (BitMidi `#112981`)
@@ -102,7 +106,8 @@ node scripts/gen_easy_midi.mjs
 | `9cc8399` | `scripts/gen_easy_midi.mjs` 저장소 편입(재생성 가능화) 및 변경 이력/인계 가이드 보강 |
 | `8623be4` | 젤다의 전설 Ocarina of Time MIDI 5곡 추가 (폭풍의 노래 Easy/풀, 사리아의 노래, 젤다의 자장가, 게루도 계곡) |
 | `a6265c2` | 하울의 움직이는 성 인생의 회전목마 Easy 단선율 / 피아노 2종 추가 |
-| _(이번 커밋)_ | 젤다의 전설 시간의 노래 Easy 단선율 추가 |
+| `28f270e` | 젤다의 전설 시간의 노래 Easy 단선율 추가 |
+| _(이번 커밋)_ | 지브리 Easy 4곡 추가 (이웃집 토토로, 센과 치히로의 행방불명 2곡, 마녀 배달부 키키) |
 
 ---
 
